@@ -172,6 +172,13 @@ nav.navegacao_desktop img.icone-dados {
     border-radius: 5px;
 }
 
+nav.navegacao_desktop ul li a img,
+nav.menu_mobile ul li a img {
+    width: clamp(20px, 2vw, 25px);
+    height: clamp(20px, 2vw, 25px);
+    object-fit: contain;
+}
+
 .cabecalho_fixo {
     & div.conteudo_cabecalho {
         & nav.navegacao_desktop ul li {

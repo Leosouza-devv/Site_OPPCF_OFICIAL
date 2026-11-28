@@ -12,6 +12,10 @@ staticRouter.get('/eventos', (req, res) => {
     res.sendFile(path.resolve(__dirname + '/../public/static/paginas/Eventos.html'));
 });
 
+staticRouter.get('/dados', (req, res) => {
+    res.sendFile(path.resolve(__dirname + '/../public/static/paginas/dados.html'));
+});
+
 /* staticRouter.get('/cadastro', (req, res) => {
     res.sendFile(path.resolve(__dirname + '/../public/static/cadastro.html'));
 }); */

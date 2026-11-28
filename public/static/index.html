@@ -7,23 +7,23 @@
     <title>Início</title>
 
     <!-- Scripts JavaScript -->
-    <script src="js/botaoScrollTopo.js" defer></script>
-    <script src="js/Cabecalho.js" defer></script>
-    <script src="js/usuario.js" defer></script>
-    <script src="js/rodape.js" defer></script>
-    <script src="js/cookies.js" defer></script>
+    <script src="/js/botaoScrollTopo.js" defer></script>
+    <script src="/js/Cabecalho.js" defer></script>
+    <script src="/js/usuario.js" defer></script>
+    <script src="/js/rodape.js" defer></script>
+    <script src="/js/cookies.js" defer></script>
 
 
     <!-- Style CSS -->
-    <link rel="stylesheet" href="css/variaveisCss.css">
-    <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/cabecalho.css">
-    <link rel="stylesheet" href="css/usuario.css">
-    <link rel="stylesheet" href="css/rodape.css">
-    <link rel="stylesheet" href="css/ScrollTopo.css">
-    <link rel="stylesheet" href="css/paginaInicio.css">
-    <link rel="stylesheet" href="css/cookies.css">
-    <link rel="stylesheet" href="css/estrutura_geral_texto.css">
+    <link rel="stylesheet" href="/css/variaveisCss.css">
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/cabecalho.css">
+    <link rel="stylesheet" href="/css/usuario.css">
+    <link rel="stylesheet" href="/css/rodape.css">
+    <link rel="stylesheet" href="/css/ScrollTopo.css">
+    <link rel="stylesheet" href="/css/paginaInicio.css">
+    <link rel="stylesheet" href="/css/cookies.css">
+    <link rel="stylesheet" href="/css/estrutura_geral_texto.css">
 
     <!-- Icones e fontes -->
     <script src="https://kit.fontawesome.com/66e2119c78.js" crossorigin="anonymous"></script>
@@ -40,27 +40,19 @@
             <!--(INICIO) Logo do cabeçalho -->
             <div class="logo">
                 <a href="/" aria-label="Voltar para a página inicial">
-                    <img src="assets/imagens/Logo.svg" alt="Imagem da logo do Grupo de Pesquisa">
+                    <img src="/assets/imagens/Logo.svg" alt="Imagem da logo do Grupo de Pesquisa">
                     <h3>OPPDS</h3>
                 </a>
             </div>
             <!--(FIM) Logo do cabeçalho -->
 
             <!--(INICIO) links de navegação do site pelo computador -->
-            <nav class="navegacao_desktop">
-                <ul class="desk_div">
-                    <li class="desk_a"><a href="/"> <img src="assets/imagens/home (1) 1.svg"></img><span>Início</span></a></li>
-                    <li class="desk_a"> <a href="/linhas"> <img src="assets/imagens/LinhaDePesquisa.svg">
-                            <Span>Linhas de pesquisa</Span> </a></li>
-                    <li class="desk_a"><a href="/eventos"><img src="assets/imagens/Eventos.svg"><span>Eventos</span></a>
-                    </li>
-                    <li class="desk_a"><a href="paginas/dados.html"><span>Dados</span></a></li>
-
-                </ul>
-
-
-
-            </nav>
+            <nav class="navegacao_desktop"><ul class="desk_div">
+                    <li class="desk_a"><a href="/"><img src="/assets/imagens/home (1) 1.svg" alt=""><span>Início</span></a></li>
+                    <li class="desk_a"><a href="/linhas"><img src="/assets/imagens/LinhaDePesquisa.svg" alt=""><span>Linhas de pesquisa</span></a></li>
+                    <li class="desk_a"><a href="/eventos"><img src="/assets/imagens/Eventos.svg" alt=""><span>Eventos</span></a></li>
+                    <li class="desk_a"><a href="/dados"><img class="icone-dados" src="/assets/imagens/icone-dados.jpg" alt=""><span>Dados</span></a></li>
+                </ul></nav>
             <div class="usuario-area" data-user-root>
                 <a class="usuario-acesso" data-user-access href="cadastro.html?tab=cadastro">Criar conta</a>
                 <div class="usuario-logado" data-user-auth hidden>
@@ -89,23 +81,14 @@
 
     <!--(INICIO) links de navegação do site pelo celular -->
 
-    <nav class="menu_mobile">
-
-        <div class="mob_a">
-
-
+    <nav class="menu_mobile"><div class="mob_a">
             <ul class="desk_div">
-                <li class="desk_a" style="--a_mobile1: 3;"><a href="#"> <img
-                            src="assets/imagens/home (1) 1.svg"></img><span>Início</span></a></li>
-                <li class="desk_a" style="--a_mobile1: 2.5;"> <a href="/linhas"> <img
-                            src="assets/imagens/LinhaDePesquisa.svg"> <Span>Linhas de pesquisa</Span> </a></li>
-                <li class="desk_a" style="--a_mobile1: 2;"><a href="/eventos"><img
-                            src="assets/imagens/Eventos.svg"><span>Eventos</span></a></li>
-                <li class="desk_a" style="--a_mobile1: 1.5;"><a href="paginas/dados.html"><span>Dados</span></a></li>
-
+                <li class="desk_a" style="--a_mobile1: 3;"><a href="/"><img src="/assets/imagens/home (1) 1.svg" alt=""><span>Início</span></a></li>
+                <li class="desk_a" style="--a_mobile1: 2.5;"><a href="/linhas"><img src="/assets/imagens/LinhaDePesquisa.svg" alt=""><span>Linhas de pesquisa</span></a></li>
+                <li class="desk_a" style="--a_mobile1: 2;"><a href="/eventos"><img src="/assets/imagens/Eventos.svg" alt=""><span>Eventos</span></a></li>
+                <li class="desk_a" style="--a_mobile1: 1.5;"><a href="/dados"><img class="icone-dados" src="/assets/imagens/icone-dados.jpg" alt=""><span>Dados</span></a></li>
             </ul>
-        </div>
-    </nav>
+        </div></nav>
 
     <!-- (FIM)links de navegação do site pelo celular -->
 
@@ -140,7 +123,7 @@
 
     <section class="info-observatorio">
         <p> <strong>O que é o Observatório de Políticas Públicas?</strong><br><br>O Observatório de Políticas Públicas é um grupo de pesquisa interdisciplinar dedicado à produção científica e ao desenvolvimento de atividades de ensino, pesquisa, extensão e inovação. Reúne pesquisadores, docentes e estudantes na investigação de questões sociais, educacionais e institucionais, promovendo a integração entre diferentes áreas do conhecimento e a produção de estudos fundamentados em evidências. Sua atuação busca fortalecer a pesquisa acadêmica e aproximar o conhecimento científico das demandas da sociedade, com atenção especial à realidade regional.</p>
-        <img src="assets/imagens/foto da ponte de ftontin - vale do café.png" alt="Vista da ponte de Paulo de Frontin, no Vale do Café.">
+        <img src="/assets/imagens/foto da ponte de ftontin - vale do café.png" alt="Vista da ponte de Paulo de Frontin, no Vale do Café.">
     </section>
 
     <section class="info-observatorio info-organizacao">
@@ -148,28 +131,28 @@
 
         <div class="linhas-pesquisa-grid">
             <article class="linha-card linha-card-oppds">
-                <img src="assets/imagens/LinhaDePesquisa.svg" alt="Ícone da linha Direito à Cidade e Observatório.">
+                <img src="/assets/imagens/LinhaDePesquisa.svg" alt="Ícone da linha Direito à Cidade e Observatório.">
                 <h3>Direito à Cidade / Observatório</h3>
                 <p>Monitoramento dos direitos sociais, das políticas públicas e dos indicadores territoriais da população do Centro-Sul Fluminense.</p>
                 <a href="/linha/1">Saiba mais</a>
             </article>
 
             <article class="linha-card linha-card-institucional">
-                <img src="assets/imagens/Logo.svg" alt="Ícone da linha Políticas Institucionais.">
+                <img src="/assets/imagens/Logo.svg" alt="Ícone da linha Políticas Institucionais.">
                 <h3>Políticas Institucionais</h3>
                 <p>Análise das políticas institucionais do IFRJ-CEPF, com foco em gestão educacional, processos acadêmicos e desenvolvimento organizacional.</p>
                 <a href="/linha/2">Saiba mais</a>
             </article>
 
             <article class="linha-card linha-card-maker">
-                <img src="assets/imagens/category 1.svg" alt="Ícone da linha Cultura Maker e Educação.">
+                <img src="/assets/imagens/category 1.svg" alt="Ícone da linha Cultura Maker e Educação.">
                 <h3>Cultura Maker e Educação</h3>
                 <p>Integração entre aprendizagem criativa, metodologias ativas, prototipagem e práticas maker em contextos educacionais.</p>
                 <a href="/linha/3">Saiba mais</a>
             </article>
 
             <article class="linha-card linha-card-literatura">
-                <img src="assets/imagens/Eventos.svg" alt="Ícone da linha Literatura e Sociedade.">
+                <img src="/assets/imagens/Eventos.svg" alt="Ícone da linha Literatura e Sociedade.">
                 <h3>Literatura e Sociedade</h3>
                 <p>Estudo das relações entre produção literária, sociedade, crítica e práticas culturais em suas dimensões teóricas e aplicadas.</p>
                 <a href="/linha/4">Saiba mais</a>
@@ -179,7 +162,7 @@
 
     <section class="info-observatorio">
         <p> <strong>Nossos objetivos</strong><br><br>O Observatório de Políticas Públicas tem como objetivo promover a produção e a disseminação do conhecimento científico por meio da integração entre ensino, pesquisa e extensão. Buscamos incentivar o desenvolvimento de estudos que contribuam para a compreensão da realidade social, educacional e institucional, fortalecendo a formação acadêmica de estudantes e pesquisadores. Além disso, o Observatório visa estimular a colaboração entre diferentes áreas do conhecimento, apoiar o desenvolvimento de projetos de pesquisa, ampliar o diálogo entre a instituição e a sociedade e produzir informações que possam contribuir para a formulação, o acompanhamento e a avaliação de políticas públicas e iniciativas de interesse coletivo.</p>
-        <img src="assets/imagens/category 1.svg" alt="Ícone representando os objetivos do Observatório.">
+        <img src="/assets/imagens/category 1.svg" alt="Ícone representando os objetivos do Observatório.">
     </section>
 
 
@@ -208,14 +191,14 @@
                 <div>
 
                     <a href="https://www.ifrj.edu.br/" target="_blank" rel="noopener noreferrer" aria-label="Acessar o site oficial do IFRJ">
-                        <img src="assets/imagens/logo-instituto.svg" alt="Logo do Instituto Federal do Rio de Janeiro, IFRJ.">
+                        <img src="/assets/imagens/logo-instituto.svg" alt="Logo do Instituto Federal do Rio de Janeiro, IFRJ.">
                     </a>
                     <a href="https://www.faperj.br/" target="_blank" rel="noopener noreferrer" aria-label="Acessar o site oficial da FAPERJ">
-                        <img src="assets/imagens/logo_faperj.svg"
+                        <img src="/assets/imagens/logo_faperj.svg"
                             alt="Logo da Fundação de Amparo à Pesquisa do Estado do Rio de Janeiro, FAPERJ.">
                     </a>
                     <a href="https://portal-adm.cnpq.br/" target="_blank" rel="noopener noreferrer" aria-label="Acessar o site oficial do CNPq">
-                        <img src="assets/imagens/cnpq-logo.svg"
+                        <img src="/assets/imagens/cnpq-logo.svg"
                             alt="Logo do Conselho Nacional de Desenvolvimento Científico e Tecnológico, CNPq.">
                     </a>
                 </div>

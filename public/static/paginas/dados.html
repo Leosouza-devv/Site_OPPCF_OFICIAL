@@ -5,37 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Consulte indicadores oficiais do IBGE para municípios do estado do Rio de Janeiro.">
     <title>Painel de Dados &#8212; OPPCF</title>
-    <script src="../js/botaoScrollTopo.js" defer></script>
-    <script src="../js/Cabecalho.js" defer></script>
-    <script src="../js/usuario.js" defer></script>
-    <script src="../js/rodape.js" defer></script>
-    <script src="../js/cookies.js" defer></script>
-    <script src="../js/indicadores.js" defer></script>
+    <script src="/js/botaoScrollTopo.js" defer></script>
+    <script src="/js/Cabecalho.js" defer></script>
+    <script src="/js/usuario.js" defer></script>
+    <script src="/js/rodape.js" defer></script>
+    <script src="/js/cookies.js" defer></script>
+    <script src="/js/indicadores.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-    <script src="../js/sidra-api.js" defer></script>
-    <script src="../js/graficos.js" defer></script>
-    <script src="../js/tabelas.js" defer></script>
-    <script src="../js/dados.js" defer></script>
-    <link rel="stylesheet" href="../css/variaveisCss.css">
-    <link rel="stylesheet" href="../css/reset.css">
-    <link rel="stylesheet" href="../css/cabecalho.css">
-    <link rel="stylesheet" href="../css/usuario.css">
-    <link rel="stylesheet" href="../css/rodape.css">
-    <link rel="stylesheet" href="../css/ScrollTopo.css">
-    <link rel="stylesheet" href="../css/CabecalhoDoCorpoDoConteudo.css">
-    <link rel="stylesheet" href="../css/cookies.css">
-    <link rel="stylesheet" href="../css/dados.css?v=2">
+    <script src="/js/sidra-api.js" defer></script>
+    <script src="/js/graficos.js" defer></script>
+    <script src="/js/tabelas.js" defer></script>
+    <script src="/js/dados.js" defer></script>
+    <link rel="stylesheet" href="/css/variaveisCss.css">
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/cabecalho.css">
+    <link rel="stylesheet" href="/css/usuario.css">
+    <link rel="stylesheet" href="/css/rodape.css">
+    <link rel="stylesheet" href="/css/ScrollTopo.css">
+    <link rel="stylesheet" href="/css/CabecalhoDoCorpoDoConteudo.css">
+    <link rel="stylesheet" href="/css/cookies.css">
+    <link rel="stylesheet" href="/css/dados.css?v=2">
 </head>
 <body>
     <header class="cabecalho">
         <div class="conteudo_cabecalho">
-            <div class="logo"><a href="../index.html" aria-label="Voltar para a página inicial"><img src="../assets/imagens/Logo.svg" alt="Logo do OPPCF"><h3>OPPCF</h3></a></div>
+            <div class="logo"><a href="/" aria-label="Voltar para a página inicial"><img src="/assets/imagens/Logo.svg" alt="Logo do OPPCF"><h3>OPPCF</h3></a></div>
             <nav class="navegacao_desktop"><ul class="desk_div">
-                <li class="desk_a"><a href="../index.html"><img src="../assets/imagens/home (1) 1.svg" alt=""><span>Início</span></a></li>
-                <li class="desk_a"><a href="LinhasDePesquisa_Geral.html"><img src="../assets/imagens/LinhaDePesquisa.svg" alt=""><span>Linhas de pesquisa</span></a></li>
-                <li class="desk_a"><a href="Eventos.html"><img src="../assets/imagens/Eventos.svg" alt=""><span>Eventos</span></a></li>
-                <li class="desk_a"><a href="#" aria-current="page"><img class="icone-dados" src="../assets/imagens/icone-dados.jpg" alt=""><span>Dados</span></a></li>
-            </ul></nav>
+                    <li class="desk_a"><a href="/"><img src="/assets/imagens/home (1) 1.svg" alt=""><span>Início</span></a></li>
+                    <li class="desk_a"><a href="/linhas"><img src="/assets/imagens/LinhaDePesquisa.svg" alt=""><span>Linhas de pesquisa</span></a></li>
+                    <li class="desk_a"><a href="/eventos"><img src="/assets/imagens/Eventos.svg" alt=""><span>Eventos</span></a></li>
+                    <li class="desk_a"><a href="/dados"><img class="icone-dados" src="/assets/imagens/icone-dados.jpg" alt=""><span>Dados</span></a></li>
+                </ul></nav>
             <div class="usuario-area" data-user-root>
                 <a class="usuario-acesso" data-user-access href="../cadastro.html?tab=cadastro">Criar conta</a>
                 <div class="usuario-logado" data-user-auth hidden>
@@ -50,11 +50,16 @@
             <input type="checkbox" id="menu-check"><label class="lebel_hamburguer" for="menu-check"><div id="abrir" onclick="menu();"></div></label>
         </div>
     </header>
-    <nav class="menu_mobile"><div class="mob_a"><ul class="desk_div">
-        <li class="desk_a"><a href="../index.html"><span>Início</span></a></li><li class="desk_a"><a href="LinhasDePesquisa_Geral.html"><span>Linhas de pesquisa</span></a></li><li class="desk_a"><a href="Eventos.html"><span>Eventos</span></a></li><li class="desk_a"><a href="#" aria-current="page"><span>Dados</span></a></li>
-    </ul></div></nav>
+    <nav class="menu_mobile"><div class="mob_a">
+            <ul class="desk_div">
+                <li class="desk_a" style="--a_mobile1: 3;"><a href="/"><img src="/assets/imagens/home (1) 1.svg" alt=""><span>Início</span></a></li>
+                <li class="desk_a" style="--a_mobile1: 2.5;"><a href="/linhas"><img src="/assets/imagens/LinhaDePesquisa.svg" alt=""><span>Linhas de pesquisa</span></a></li>
+                <li class="desk_a" style="--a_mobile1: 2;"><a href="/eventos"><img src="/assets/imagens/Eventos.svg" alt=""><span>Eventos</span></a></li>
+                <li class="desk_a" style="--a_mobile1: 1.5;"><a href="/dados"><img class="icone-dados" src="/assets/imagens/icone-dados.jpg" alt=""><span>Dados</span></a></li>
+            </ul>
+        </div></nav>
     <main class="conteudo dados-page" id="informacoes">
-        <header class="CabecalhoDoCorpoDoConteudo"><div class="CabecalhoDaPaginaPresente"><h1>Painel de Dados &#8212; Centro-Sul Fluminense</h1></div><div class="CaminhoPercorrido"><p><a href="../index.html">Início</a><span aria-current="page">Dados</span></p></div></header>
+        <header class="CabecalhoDoCorpoDoConteudo"><div class="CabecalhoDaPaginaPresente"><h1>Painel de Dados &#8212; Centro-Sul Fluminense</h1></div><div class="CaminhoPercorrido"><p><a href="/">Início</a><span aria-current="page">Dados</span></p></div></header>
         <section class="dados-intro"><p>Explore indicadores publicados pelo IBGE, consulte os períodos e compare municípios. Os dados e suas fontes ficam visíveis para apoiar uma leitura com contexto.</p></section>
         <section class="dados-wrap" aria-labelledby="consulta-titulo">
             <div class="dados-titulo"><div><p class="dados-eyebrow">EXPLORAÇÃO ESTATÍSTICA</p><h2 id="consulta-titulo">Consulte os indicadores</h2></div><a class="dados-fonte-link" href="https://sidra.ibge.gov.br/" target="_blank" rel="noopener noreferrer">Abrir SIDRA &#8599;</a></div>
@@ -81,7 +86,7 @@
             </section>
         </section>
     </main>
-    <footer class="rodape" id="rodape"><section class="rodapeInformacoes"><div class="rodapeInstitucional"><h3>Institucional</h3><p><strong>Grupo de pesquisa:</strong> Observatório de Políticas Públicas do Centro-Sul Fluminense</p><p><strong>Instituição:</strong> Instituto Federal do Rio de Janeiro (IFRJ) - Campus Eng. Paulo de Frontin</p><p><strong>Coordenação:</strong> Rodrigo dos Santos Borges</p></div><div class="rodapeSuporte"><h3>Suporte</h3><a href="PoliticasDePrivacidade.html">Políticas de Privacidade</a><a href="TermoDeUsoEticoDaIA.html">Termo de uso ético de Inteligência Artificial - IA</a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=geografia.cepf@ifrj.edu.br" target="_blank" rel="noopener noreferrer">Fale conosco</a></div><div class="rodapeFinanciamentoApoio"><h3>Financiamento e apoio</h3><div><a href="https://www.ifrj.edu.br/" target="_blank" rel="noopener noreferrer"><img src="../assets/imagens/logo-instituto.svg" alt="IFRJ"></a><a href="https://www.faperj.br/" target="_blank" rel="noopener noreferrer"><img src="../assets/imagens/logo_faperj.svg" alt="FAPERJ"></a><a href="https://portal-adm.cnpq.br/" target="_blank" rel="noopener noreferrer"><img src="../assets/imagens/cnpq-logo.svg" alt="CNPq"></a></div></div></section><section class="rodapeCopy"><div><p>&copy; <span id="dateCopy"></span> OPPCF - Todos os direitos reservados.</p></div></section></footer>
+    <footer class="rodape" id="rodape"><section class="rodapeInformacoes"><div class="rodapeInstitucional"><h3>Institucional</h3><p><strong>Grupo de pesquisa:</strong> Observatório de Políticas Públicas do Centro-Sul Fluminense</p><p><strong>Instituição:</strong> Instituto Federal do Rio de Janeiro (IFRJ) - Campus Eng. Paulo de Frontin</p><p><strong>Coordenação:</strong> Rodrigo dos Santos Borges</p></div><div class="rodapeSuporte"><h3>Suporte</h3><a href="PoliticasDePrivacidade.html">Políticas de Privacidade</a><a href="TermoDeUsoEticoDaIA.html">Termo de uso ético de Inteligência Artificial - IA</a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=geografia.cepf@ifrj.edu.br" target="_blank" rel="noopener noreferrer">Fale conosco</a></div><div class="rodapeFinanciamentoApoio"><h3>Financiamento e apoio</h3><div><a href="https://www.ifrj.edu.br/" target="_blank" rel="noopener noreferrer"><img src="/assets/imagens/logo-instituto.svg" alt="IFRJ"></a><a href="https://www.faperj.br/" target="_blank" rel="noopener noreferrer"><img src="/assets/imagens/logo_faperj.svg" alt="FAPERJ"></a><a href="https://portal-adm.cnpq.br/" target="_blank" rel="noopener noreferrer"><img src="/assets/imagens/cnpq-logo.svg" alt="CNPq"></a></div></div></section><section class="rodapeCopy"><div><p>&copy; <span id="dateCopy"></span> OPPCF - Todos os direitos reservados.</p></div></section></footer>
     <div class="botaoTopo"><div class="BT" onclick="scrolltopo()"><span aria-hidden="true">&#8593;</span></div></div><section id="cookies"></section>
 </body>
 </html>
