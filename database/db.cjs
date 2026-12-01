@@ -2,7 +2,7 @@
 
 const mysql = require('mysql2/promise');
 
-const dbConfig = {
+const config = {
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER,
@@ -17,10 +17,10 @@ const dbConfig = {
 let pool;
 
 function getPool() {
-    if (!dbConfig.host || !dbConfig.user || !dbConfig.password || !dbConfig.database) {
-        throw new Error('A configuração do banco de dados está incompleta.');
+    if (!config.host || !config.user || !config.password || !config.database) {
+        throw new Error('Configure DB_HOST, DB_USER, DB_PASSWORD e DB_NAME no ambiente.');
     }
-    if (!pool) pool = mysql.createPool(dbConfig);
+    if (!pool) pool = mysql.createPool(config);
     return pool;
 }
 
@@ -28,15 +28,15 @@ async function query(sql, params = []) {
     return getPool().execute(sql, params);
 }
 
-async function close() {
-    if (!pool) return;
-    const currentPool = pool;
-    pool = undefined;
-    await currentPool.end();
-}
-
 async function checkConnection() {
     await getPool().query('SELECT 1');
 }
 
-module.exports = { query, close, checkConnection };
+async function close() {
+    if (!pool) return;
+    const activePool = pool;
+    pool = undefined;
+    await activePool.end();
+}
+
+module.exports = { query, checkConnection, close };
