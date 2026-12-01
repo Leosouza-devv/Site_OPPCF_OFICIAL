@@ -1,0 +1,33 @@
+extends layout
+
+block pageHead
+    link(rel="stylesheet", href="/css/Cards_TXT+IMG.css")
+
+block content
+    main.conteudo#informacoes
+        header.CabecalhoDoCorpoDoConteudo
+            .CabecalhoDaPaginaPresente
+                h1 Linhas de Pesquisa
+                .iconeDoCabecalhoDaPagina
+                    img(src="/assets/imagens/LinhaDePesquisa.svg", alt="Ícone de linhas de pesquisa")
+            .CaminhoPercorrido
+                p
+                    a(href="/") Início
+                    span(aria-current="page") Linhas de Pesquisa
+        section.container(aria-label="Linhas de pesquisa cadastradas")
+            if linhas.length
+                each linha in linhas
+                    article.research-line.fade-in
+                        .content
+                            h2= linha.nome
+                            if linha.orientador
+                                .tags
+                                    span.tag= linha.orientador
+                            if linha.resumo
+                                .description= linha.resumo
+                            a.saiba-mais(href=`/linha/${linha.id_linha}` role="button" aria-label=`Saiba mais sobre ${linha.nome}`)
+                                span Saiba mais
+                                i.fas.fa-arrow-right(aria-hidden="true")
+                        .image-placeholder(aria-hidden="true")
+            else
+                p Não há linhas de pesquisa cadastradas.

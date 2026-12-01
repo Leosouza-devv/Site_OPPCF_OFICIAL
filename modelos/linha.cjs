@@ -1,43 +1,34 @@
-const path = require('path');
-const db = require(path.resolve(__dirname + '/../database/db.cjs'));
-const { 
-    createLinha: createLinha,
-    getLinhaByID: getLinhaByID
-} = require(path.resolve(__dirname + '/../database/queries.cjs'));
+'use strict';
 
+const db = require('../database/db.cjs');
+const queries = require('../database/queries.cjs');
+
+const fields = ['nome', 'resumo', 'pdf_path', 'orientador', 'orientandos', 'objetivos'];
 
 class Linha {
-    constructor(nome, resumo, pdf_path, orientador, orientandos, objetivos) {
-        this.nome = nome;
-        this.resumo = resumo;
-        this.pdf_path = pdf_path;
-        this.orientador = orientador;
-        this.orientandos = orientandos;
-        this.objetivos = objetivos;
+    static async create(data) {
+        const [result] = await db.query(queries.createLinha, fields.map((field) => data[field]));
+        return this.getByID(result.insertId);
     }
 
-    static create(newLinha) {
-        return new Promise((resolve, reject) => {
-            db.pool.query(createLinha, 
-                [newLinha.nome, newLinha.resumo, newLinha.pdf_path, newLinha.orientador, newLinha.orientandos, newLinha.objetivos],
-                (err, results) => {
-                    if (err) return reject(err);
-                    resolve(results);
-                }
-            );
-        });
+    static async list() {
+        const [rows] = await db.query(queries.listLinhas);
+        return rows;
     }
 
-    static getByID(id_linhas) {
-        return new Promise((resolve, reject) => {
-            db.pool.query(getLinhaByID, 
-                [id_linhas], 
-                (err, results) => {
-                    if (err) return reject(err);
-                    resolve(results);
-                }
-            );
-        });
+    static async getByID(id) {
+        const [rows] = await db.query(queries.getLinhaByID, [id]);
+        return rows[0] || null;
+    }
+
+    static async update(id, data) {
+        await db.query(queries.updateLinha, [...fields.map((field) => data[field]), id]);
+        return this.getByID(id);
+    }
+
+    static async delete(id) {
+        const [result] = await db.query(queries.deleteLinha, [id]);
+        return result.affectedRows > 0;
     }
 }
 

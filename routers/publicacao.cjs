@@ -1,12 +1,15 @@
-const express = require('express');
-const app = express();
-const path = require('path');
-const publicacaoController = require(path.resolve(__dirname + '/../controllers/publicacaoController.cjs'));
+'use strict';
 
-const publicacaoRouter = require('express').Router();
+const router = require('express').Router();
+const controller = require('../controllers/publicacaoController.cjs');
+const { requireAuthentication } = require('../utils/http.cjs');
+const { authorizePublicationTarget } = require('../utils/permissions.cjs');
 
-/* publicacaoRouter.post('/api/publicacao', publicacaoController.createpublicacao);
+router.get('/api/publicacao', controller.listPublicacoes);
+router.post('/api/publicacao', requireAuthentication, authorizePublicationTarget, controller.createPublicacao);
+router.get('/api/publicacao/:publicacaoID', controller.getPublicacao);
+router.put('/api/publicacao/:publicacaoID', requireAuthentication, authorizePublicationTarget, controller.updatePublicacao);
+router.delete('/api/publicacao/:publicacaoID', requireAuthentication, authorizePublicationTarget, controller.deletePublicacao);
+router.get('/api/linha/:linhaID/publicacoes', controller.listByLinha);
 
-publicacaoRouter.get('/api/publicacao/:publicacaoID', publicacaoController.getpublicacao); */
-
-module.exports = publicacaoRouter;
+module.exports = router;

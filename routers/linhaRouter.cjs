@@ -1,12 +1,16 @@
-const express = require('express');
-const app = express();
-const path = require('path');
-const linhaController = require(path.resolve(__dirname + '/../controllers/linhaController.cjs'));
+'use strict';
 
-const linhaRouter = require('express').Router();
-console.log(linhaController);
-// linhaRouter.post('/api/linha', linhaController.createLinha);
+const router = require('express').Router();
+const controller = require('../controllers/linhaController.cjs');
+const { requireAuthentication } = require('../utils/http.cjs');
+const { requireGeneralAdmin, requireLineManagerFromParam } = require('../utils/permissions.cjs');
 
-linhaRouter.get('/linha/:linhaID', linhaController.getLinha);
+router.get('/linhas', controller.renderLinhas);
+router.get('/api/linha', controller.listLinhas);
+router.get('/api/linha/:linhaID', controller.getLinhaApi);
+router.post('/api/linha', requireAuthentication, requireGeneralAdmin, controller.createLinha);
+router.put('/api/linha/:linhaID', requireAuthentication, requireLineManagerFromParam(), controller.updateLinha);
+router.delete('/api/linha/:linhaID', requireAuthentication, requireLineManagerFromParam(), controller.deleteLinha);
+router.get('/linha/:linhaID', controller.getLinha);
 
-module.exports = linhaRouter;
+module.exports = router;

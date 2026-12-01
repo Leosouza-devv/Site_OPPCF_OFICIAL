@@ -58,8 +58,9 @@
                 <div class="usuario-logado" data-user-auth hidden>
                     <button class="usuario-perfil-botao" data-profile-toggle type="button" aria-expanded="false"><span aria-hidden="true">&#9679;</span> <span>Ol&#225;, <span data-user-name></span></span></button>
                     <section class="usuario-menu" data-profile-menu hidden aria-label="Perfil do usu&#225;rio">
-                        <div class="usuario-identidade"><span class="usuario-avatar" data-user-initial aria-hidden="true"></span><div><strong data-profile-name></strong><span data-profile-email></span></div></div>
-                        <dl class="usuario-dados"><div><dt>Data de nascimento</dt><dd data-profile-birth></dd></div><div><dt>G&#234;nero</dt><dd data-profile-gender></dd></div><div><dt>Cidade</dt><dd data-profile-city></dd></div><div><dt>Ra&#231;a/cor</dt><dd data-profile-race></dd></div></dl>
+                        <div class="usuario-identidade"><span class="usuario-avatar" data-user-initial aria-hidden="true"></span><div><strong data-profile-name></strong></div></div>
+                        <dl class="usuario-dados"><div><dt>Cidade</dt><dd data-profile-city></dd></div><div><dt>Perfil</dt><dd data-profile-type></dd></div></dl>
+                        <a class="usuario-admin-link" data-admin-link href="/admin" hidden>Painel Administrativo</a>
                         <button class="usuario-sair" data-user-logout type="button">Sair</button>
                     </section>
                 </div>
@@ -126,248 +127,30 @@
 
         <!-- === Textos relacionados as politicas de privacidade === -->
 
-    <section class="Politicas_termoDeUso">
-        <div class="txt_Politicas_termoDeUso">
-            <p>Esta página apresenta informações gerais sobre o tratamento de dados neste site. O projeto está em versão demonstrativa e não possui, neste momento, um serviço próprio de contas ou banco de dados. O conteúdo abaixo deve ser revisado pelo responsável institucional antes da publicação definitiva, especialmente se forem ativados formulários ou coleta de dados.</p>
-            <!-- === Tópico 1 === -->
-            <h2 class="topico">1. Informações Gerais</h2>
-            <p>Este site é uma versão demonstrativa. O cadastro e os eventos de demonstração ficam armazenados apenas no armazenamento local do navegador usado para preenchê-los; não são enviados a um servidor do Observatório. Esses dados podem ser apagados pelo usuário ao limpar os dados do navegador. O site também usa armazenamento local para lembrar a preferência de cookies. Serviços de hospedagem e conteúdo externo, como fontes e bibliotecas, podem receber informações técnicas de conexão conforme suas próprias políticas. Não informe dados pessoais reais nos formulários demonstrativos. Antes de ativar coleta ou contas reais, esta política deve ser revisada pelo responsável institucional para descrever finalidades, bases legais, retenção, direitos dos titulares e canal de atendimento aplicáveis.</p>
-
-            <div class="linhaDeseparacaoDeTopicos"></div>
-
-            <!-- === Tópico 2 === -->
-            <h2 class="topico">2. Informações que Coletamos</h2>
-            <h3 class="sub_topico">2.1 Informações Coletadas Automaticamente</h3>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Dados de navegação:</b> endereço IP, tipo de navegador, sistema operacional, páginas visitadas, tempo de permanência</li>
-                <li class="itemLista_TermoDeUso"><b>Dados de dispositivo:</b> resolução de tela, fuso horário, idioma do navegador</li>
-                <li class="itemLista_TermoDeUso"><b>Dados de interação:</b> cliques, movimentos do mouse, formulários preenchidos</li>    
-            </ul>
-
-            <h3 class="sub_topico">2.2 Informações Fornecidas Voluntariamente</h3>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Dados de contato:</b> nome, e-mail, telefone (quando fornecidos em formulários)</li>
-                <li class="itemLista_TermoDeUso"><b>Dados de comunicação:</b> mensagens enviadas através de formulários de contato</li>
-                <li class="itemLista_TermoDeUso"><b>Preferências:</b> configurações de cookies e preferências de navegação</li>
-            </ul>
-
-            <div class="linhaDeseparacaoDeTopicos"></div>
-
-            <!-- === Tópico 3 === -->
-            <h2 class="topico">3. Como Utilizamos Suas Informações</h2>
-            <h3 class="sub_topico">3.1 Finalidades do Tratamento</h3>
-            <p>Utilizamos suas informações pessoais para:</p>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Funcionamento do website:</b> garantir o funcionamento adequado e seguro do site</li>
-                <li class="itemLista_TermoDeUso"><b>Melhoria da experiência:</b> personalizar e otimizar sua experiência de navegação</li>
-                <li class="itemLista_TermoDeUso"><b>Comunicação:</b> responder a suas solicitações e fornecer suporte</li>
-                <li class="itemLista_TermoDeUso"><b>Análises:</b> compreender como nosso site é utilizado para melhorias futuras</li>
-                <li class="itemLista_TermoDeUso"><b>Segurança:</b> detectar e prevenir atividades fraudulentas ou maliciosas</li>
-            </ul>
-
-            <h3 class="sub_topico">3.2 Base Legal</h3>
-            <p>O tratamento de seus dados pessoais baseia-se em:</p>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Consentimento:</b> quando você aceita nossos cookies ou fornece dados voluntariamente</li>
-                <li class="itemLista_TermoDeUso"><b>Interesse legítimo:</b> para melhorar nossos serviços e garantir a segurança do site</li>
-                <li class="itemLista_TermoDeUso"><b>Execução de contrato:</b> quando necessário para prestação de serviços solicitados</li>
-            </ul>
-
-            <div class="linhaDeseparacaoDeTopicos"></div>
-
-            <!-- === Tópico 4 === -->
-            <h2 class="topico">4. Cookies e Tecnologias Similares</h2>
-            <h3 class="sub_topico">4.1 Tipos de Cookies Utilizados</h3>
-            
-            <h4 class="sub_topico" style="font-size: 16px; color: #2980b9;">Cookies Essenciais</h4>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Finalidade:</b> funcionamento básico do website</li>
-                <li class="itemLista_TermoDeUso"><b>Dados coletados:</b> identificadores de sessão, preferências básicas</li>
-                <li class="itemLista_TermoDeUso"><b>Retenção:</b> durante a sessão ou conforme necessário</li>
-                <li class="itemLista_TermoDeUso"><b>Base legal:</b> interesse legítimo</li>
-                <li class="itemLista_TermoDeUso"><b>Status:</b> não podem ser desativados</li>
-            </ul>
-
-            <h4 class="sub_topico" style="font-size: 16px; color: #2980b9;">Cookies de Performance</h4>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Finalidade:</b> análise de desempenho e melhorias do site</li>
-                <li class="itemLista_TermoDeUso"><b>Dados coletados:</b> páginas visitadas, tempo de carregamento, erros</li>
-                <li class="itemLista_TermoDeUso"><b>Retenção:</b> até 1 ano</li>
-                <li class="itemLista_TermoDeUso"><b>Base legal:</b> consentimento</li>
-                <li class="itemLista_TermoDeUso"><b>Status:</b> podem ser desativados nas configurações de cookies</li>
-            </ul>
-
-            <h4 class="sub_topico" style="font-size: 16px; color: #2980b9;">Cookies de Funcionalidade</h4>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Finalidade:</b> lembrar preferências e melhorar funcionalidades</li>
-                <li class="itemLista_TermoDeUso"><b>Dados coletados:</b> preferências de idioma, configurações personalizadas</li>
-                <li class="itemLista_TermoDeUso"><b>Retenção:</b> até 1 ano</li>
-                <li class="itemLista_TermoDeUso"><b>Base legal:</b> consentimento</li>
-                <li class="itemLista_TermoDeUso"><b>Status:</b> podem ser desativados nas configurações de cookies</li>
-            </ul>
-
-            <h3 class="sub_topico">4.2 Gerenciamento de Cookies</h3>
-            <p>Você pode gerenciar suas preferências de cookies através de:</p>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Configurações do site:</b> use nosso painel de configurações de cookies</li>
-                <li class="itemLista_TermoDeUso"><b>Navegador:</b> altere as configurações de cookies do seu navegador</li>
-                <li class="itemLista_TermoDeUso"><b>Opt-out:</b> desative cookies específicos a qualquer momento</li>
-            </ul>
-
-            <div class="linhaDeseparacaoDeTopicos"></div>
-
-            <!-- === Tópico 5 === -->
-            <h2 class="topico">5. Compartilhamento de Informações</h2>
-            <h3 class="sub_topico">5.1 Não Vendemos Seus Dados</h3>
-            <p>Não vendemos, alugamos ou comercializamos suas informações pessoais com terceiros.</p>
-
-            <h3 class="sub_topico">5.2 Compartilhamento Limitado</h3>
-            <p>Podemos compartilhar suas informações apenas nas seguintes situações:</p>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Prestadores de serviços:</b> empresas que nos auxiliam na operação do website (hospedagem, análises)</li>
-                <li class="itemLista_TermoDeUso"><b>Obrigações legais:</b> quando exigido por lei ou autoridades competentes</li>
-                <li class="itemLista_TermoDeUso"><b>Proteção de direitos:</b> para proteger nossos direitos, propriedade ou segurança</li>
-            </ul>
-
-            <h3 class="sub_topico">5.3 Transferência Internacional</h3>
-            <p>Alguns de nossos prestadores de serviços podem estar localizados fora do Brasil. Garantimos que tais transferências respeitam as exigências da LGPD e possuem salvaguardas adequadas.</p>
-
-            <div class="linhaDeseparacaoDeTopicos"></div>
-
-            <!-- === Tópico 6 === -->
-            <h2 class="topico">6. Segurança dos Dados</h2>
-            <h3 class="sub_topico">6.1 Medidas de Proteção</h3>
-            <p>Implementamos medidas técnicas e organizacionais para proteger suas informações:</p>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Criptografia:</b> dados sensíveis são criptografados em trânsito e em repouso</li>
-                <li class="itemLista_TermoDeUso"><b>Controle de acesso:</b> acesso restrito apenas a pessoal autorizado</li>
-                <li class="itemLista_TermoDeUso"><b>Monitoramento:</b> sistemas de detecção de atividades suspeitas</li>
-                <li class="itemLista_TermoDeUso"><b>Atualizações:</b> manutenção regular de sistemas de segurança</li>
-            </ul>
-
-            <h3 class="sub_topico">6.2 Retenção de Dados</h3>
-            <p>Mantemos suas informações apenas pelo tempo necessário para:</p>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso">Cumprir as finalidades para as quais foram coletadas</li>
-                <li class="itemLista_TermoDeUso">Atender obrigações legais ou regulamentares</li>
-                <li class="itemLista_TermoDeUso">Exercer direitos em processos judiciais</li>
-            </ul>
-
-            <div class="linhaDeseparacaoDeTopicos"></div>
-
-            <!-- === Tópico 7 === -->
-            <h2 class="topico">7. Seus Direitos</h2>
-            <p>De acordo com a LGPD, você possui os seguintes direitos:</p>
-
-            <h3 class="sub_topico">7.1 Direitos Básicos</h3>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Confirmação:</b> saber se tratamos seus dados pessoais</li>
-                <li class="itemLista_TermoDeUso"><b>Acesso:</b> obter cópia dos dados que possuímos sobre você</li>
-                <li class="itemLista_TermoDeUso"><b>Correção:</b> corrigir dados incompletos, inexatos ou desatualizados</li>
-                <li class="itemLista_TermoDeUso"><b>Anonimização ou exclusão:</b> quando desnecessários, excessivos ou tratados de forma irregular</li>
-                <li class="itemLista_TermoDeUso"><b>Portabilidade:</b> receber seus dados em formato estruturado</li>
-            </ul>
-
-            <h3 class="sub_topico">7.2 Direitos Avançados</h3>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Informação sobre compartilhamento:</b> saber com quem compartilhamos seus dados</li>
-                <li class="itemLista_TermoDeUso"><b>Revogação do consentimento:</b> retirar consentimento a qualquer momento</li>
-                <li class="itemLista_TermoDeUso"><b>Oposição:</b> opor-se ao tratamento baseado em interesse legítimo</li>
-            </ul>
-
-            <h3 class="sub_topico">7.3 Como Exercer Seus Direitos</h3>
-            <p>Para exercer qualquer desses direitos, entre em contato conosco através dos canais informados na seção "Contato".</p>
-
-            <div class="linhaDeseparacaoDeTopicos"></div>
-
-            <!-- === Tópico 8 === -->
-            <h2 class="topico">8. Cookies de Terceiros</h2>
-            <h3 class="sub_topico">8.1 Serviços Integrados</h3>
-            <p>Nosso site pode utilizar serviços de terceiros que colocam seus próprios cookies:</p>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Google Analytics:</b> análise de tráfego e comportamento (sujeito à política do Google)</li>
-                <li class="itemLista_TermoDeUso"><b>Redes sociais:</b> botões de compartilhamento (sujeitos às políticas das respectivas plataformas)</li>
-            </ul>
-
-            <h3 class="sub_topico">8.2 Responsabilidade</h3>
-            <p>Não somos responsáveis pelas políticas de privacidade de terceiros. Recomendamos que você revise as políticas de privacidade desses serviços.</p>
-
-            <div class="linhaDeseparacaoDeTopicos"></div>
-
-            <!-- === Tópico 9 === -->
-            <h2 class="topico">9. Menores de Idade</h2>
-            <h3 class="sub_topico">9.1 Restrições</h3>
-            <p>Nosso website não é direcionado a menores de 18 anos. Não coletamos intencionalmente informações pessoais de menores de idade.</p>
-
-            <h3 class="sub_topico">9.2 Procedimento</h3>
-            <p>Se tomarmos conhecimento de que coletamos dados de menores sem autorização adequada, tomaremos medidas para excluir essas informações prontamente.</p>
-
-            <div class="linhaDeseparacaoDeTopicos"></div>
-
-            <!-- === Tópico 10 === -->
-            <h2 class="topico">10. Alterações nesta Política</h2>
-            <h3 class="sub_topico">10.1 Atualizações</h3>
-            <p>Esta Política de Privacidade pode ser atualizada periodicamente para refletir mudanças em nossas práticas ou por motivos legais.</p>
-
-            <h3 class="sub_topico">10.2 Notificação</h3>
-            <p>Notificaremos sobre alterações significativas através de:</p>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso">Aviso destacado no website</li>
-                <li class="itemLista_TermoDeUso">E-mail (se tivermos seu contato)</li>
-                <li class="itemLista_TermoDeUso">Atualização da data no início desta política</li>
-            </ul>
-
-            <h3 class="sub_topico">10.3 Continuidade</h3>
-            <p>O uso continuado do website após as alterações constitui aceitação da política atualizada.</p>
-
-            <div class="linhaDeseparacaoDeTopicos"></div>
-
-            <!-- === Tópico 11 === -->
-            <h2 class="topico">11. Legislação Aplicável</h2>
-            <p>Esta Política de Privacidade é regida pelas leis brasileiras, especialmente:</p>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso">Lei Geral de Proteção de Dados (LGPD - Lei 13.709/2018)</li>
-                <li class="itemLista_TermoDeUso">Marco Civil da Internet (Lei 12.965/2014)</li>
-                <li class="itemLista_TermoDeUso">Código de Defesa do Consumidor (Lei 8.078/1990)</li>
-            </ul>
-
-            <div class="linhaDeseparacaoDeTopicos"></div>
-
-            <!-- === Tópico 12 === -->
-            <h2 class="topico">12. Contato e Encarregado de Dados</h2>
-            <h3 class="sub_topico">12.1 Dúvidas e Solicitações</h3>
-            <p>Para questões relacionadas à privacidade, exercício de direitos ou dúvidas sobre esta política:</p>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>E-mail:</b> privacidade@seusite.com.br</li>
-                <li class="itemLista_TermoDeUso"><b>Telefone:</b> (11) 9999-9999</li>
-                <li class="itemLista_TermoDeUso"><b>Endereço:</b> [Seu endereço completo]</li>
-            </ul>
-
-            <h3 class="sub_topico">12.2 Encarregado de Dados (DPO)</h3>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Nome:</b> [Nome do Encarregado]</li>
-                <li class="itemLista_TermoDeUso"><b>E-mail:</b> dpo@seusite.com.br</li>
-                <li class="itemLista_TermoDeUso"><b>Responsabilidade:</b> atuar como canal de comunicação entre você, nossa empresa e a ANPD</li>
-            </ul>
-
-            <h3 class="sub_topico">12.3 Autoridade Nacional</h3>
-            <p>Em caso de não resolução de questões relacionadas aos seus dados pessoais, você pode contatar a Autoridade Nacional de Proteção de Dados (ANPD):</p>
-            <ul class="lista_Politicas_termoDeUso">
-                <li class="itemLista_TermoDeUso"><b>Website:</b> https://www.gov.br/anpd</li>
-                <li class="itemLista_TermoDeUso"><b>E-mail:</b> peticionamento.anpd@anpd.gov.br</li>
-            </ul>
-
-            <div class="linhaDeseparacaoDeTopicos"></div>
-
-            <p style="text-align: center; font-style: italic; color: #7f8c8d; margin-top: 40px;">
-                <b>Esta Política de Privacidade foi elaborada para garantir transparência no tratamento de seus dados pessoais e está em conformidade com a legislação brasileira vigente.</b>
-            </p>
-
-            <p style="text-align: center; color: #95a5a6; font-size: 14px;">
-                <b>Última atualização:</b> 29 de agosto de 2025
-            </p>
-        </div>
-    </section>
+    <section class="Politicas_termoDeUso"><div class="txt_Politicas_termoDeUso">
+<p>Esta pol&iacute;tica descreve os dados usados no cadastro e no acesso ao site. O respons&aacute;vel institucional deve confirmar os prazos de reten&ccedil;&atilde;o e os canais de atendimento antes de divulgar esta pol&iacute;tica como vers&atilde;o definitiva.</p>
+<h2 class="topico">1. Dados do cadastro</h2>
+<p>Para criar uma conta, solicitamos nome, cidade e senha. O campo perfil &eacute; opcional. N&atilde;o solicitamos e-mail, data de nascimento, g&ecirc;nero ou ra&ccedil;a/cor no cadastro.</p>
+<p>A senha enviada neste fluxo &eacute; transformada em hash scrypt no servidor antes de ser armazenada no banco de dados MySQL configurado para a aplica&ccedil;&atilde;o. A senha original n&atilde;o &eacute; salva. O acesso &agrave; conta usa um cookie de sess&atilde;o protegido, necess&aacute;rio para manter o login.</p>
+<div class="linhaDeseparacaoDeTopicos"></div>
+<h2 class="topico">2. Finalidade e uso</h2>
+<p>Usamos nome, cidade, perfil e hash da senha para criar e autenticar a conta. O cadastro n&atilde;o &eacute; usado pelo c&oacute;digo do site para publicidade, perfilamento ou treinamento de sistemas de intelig&ecirc;ncia artificial. A cidade e o perfil n&atilde;o s&atilde;o necess&aacute;rios para autentica&ccedil;&atilde;o; o perfil &eacute; opcional.</p>
+<div class="linhaDeseparacaoDeTopicos"></div>
+<h2 class="topico">3. Armazenamento e compartilhamento</h2>
+<p>Os dados da conta s&atilde;o enviados ao servidor Node.js e armazenados no banco MySQL configurado para a aplica&ccedil;&atilde;o. A hospedagem e a infraestrutura do banco s&atilde;o fornecidas pela GoDaddy. O navegador recebe um cookie HTTP-only de sess&atilde;o; o c&oacute;digo n&atilde;o guarda a senha nem o cadastro completo no armazenamento local do navegador.</p>
+<p>N&atilde;o h&aacute; integra&ccedil;&atilde;o de analytics configurada no fluxo de cadastro. Recursos externos presentes em algumas p&aacute;ginas, como fontes e bibliotecas, podem receber dados t&eacute;cnicos de conex&atilde;o quando carregados pelo navegador.</p>
+<p>A p&aacute;gina de eventos de demonstra&ccedil;&atilde;o salva t&iacute;tulo, descri&ccedil;&atilde;o, data, hor&aacute;rio, local e link no armazenamento local do navegador; esses registros n&atilde;o s&atilde;o enviados ao servidor. A prefer&ecirc;ncia do aviso de cookies e o cache de dados p&uacute;blicos do painel SIDRA tamb&eacute;m podem ficar no navegador. Voc&ecirc; pode remov&ecirc;-los nas configura&ccedil;&otilde;es de dados do navegador.</p>
+<div class="linhaDeseparacaoDeTopicos"></div>
+<h2 class="topico">4. Seguran&ccedil;a e reten&ccedil;&atilde;o</h2>
+<p>O cadastro atual armazena novas senhas usando hash scrypt e limita a sess&atilde;o por tempo. O formato de hashes de contas antigas pode ser diferente. Essas medidas n&atilde;o eliminam todos os riscos. As contas permanecem no banco at&eacute; que o respons&aacute;vel as remova; o projeto ainda n&atilde;o define um prazo autom&aacute;tico de reten&ccedil;&atilde;o nem oferece exclus&atilde;o de conta pela interface.</p>
+<div class="linhaDeseparacaoDeTopicos"></div>
+<h2 class="topico">5. Seus direitos e contato</h2>
+<p>Para solicitar acesso, corre&ccedil;&atilde;o ou exclus&atilde;o dos dados da conta, entre em contato pelo endere&ccedil;o institucional <a href="mailto:geografia.cepf@ifrj.edu.br">geografia.cepf@ifrj.edu.br</a>. O respons&aacute;vel pelo tratamento deve avaliar e atender solicita&ccedil;&otilde;es conforme a legisla&ccedil;&atilde;o aplic&aacute;vel.</p>
+<p>Esta pol&iacute;tica pode ser atualizada quando o funcionamento do site ou o tratamento dos dados mudar. A vers&atilde;o publicada deve ser conferida pelo respons&aacute;vel institucional, inclusive para confirmar a base legal, reten&ccedil;&atilde;o, responsabilidades e atendimento &agrave;s solicita&ccedil;&otilde;es.</p>
+<div class="linhaDeseparacaoDeTopicos"></div>
+<h2 class="topico">6. Legisla&ccedil;&atilde;o</h2>
+<p>O tratamento de dados pessoais deve observar a Lei Geral de Prote&ccedil;&atilde;o de Dados (Lei n&ordm; 13.709/2018) e demais normas brasileiras aplic&aacute;veis.</p>
+</div></section>
 
 
 

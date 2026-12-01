@@ -1,12 +1,13 @@
-const express = require('express');
-const app = express();
-const path = require('path');
-const userController = require(path.resolve(__dirname + '/../controllers/userController.cjs'));
+'use strict';
 
-const userRouter = require('express').Router();
+const router = require('express').Router();
+const controller = require('../controllers/userController.cjs');
+const { requireAuthentication } = require('../utils/http.cjs');
 
-userRouter.post('/api/user', userController.createUser);
+router.post('/api/user', controller.createUser);
+router.post('/api/login', controller.login);
+router.post('/api/logout', controller.logout);
+router.get('/api/user/me', requireAuthentication, controller.getCurrentUser);
+router.get('/api/user/:userID', requireAuthentication, controller.getUser);
 
-userRouter.get('/api/user/:userID', userController.getUser);
-
-module.exports = userRouter;
+module.exports = router;

@@ -8,6 +8,7 @@
 
     const count = document.querySelector('[data-event-count]');
     const feedback = document.querySelector('[data-event-feedback]');
+    let publishedEvents = [];
     const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
     function readEvents() {
@@ -20,7 +21,7 @@
     }
 
     function render() {
-        const events = readEvents().sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
+        const events = [...publishedEvents, ...readEvents()].sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
         count.textContent = `${events.length} ${events.length === 1 ? 'evento' : 'eventos'}`;
         if (!events.length) {
             list.innerHTML = '<article class="evento-vazio"><span aria-hidden="true">◎</span><h3>Nenhum evento cadastrado</h3><p>Quando uma atividade for adicionada, as informações aparecerão aqui.</p></article>';
@@ -62,5 +63,15 @@
         }
     });
 
-    render();
+    fetch('/api/eventos', { cache: 'no-store' }).then((response) => response.ok ? response.json() : []).then((rows) => {
+        publishedEvents = rows.map((event) => ({
+            title: event.titulo,
+            description: event.descricao,
+            date: String(event.data_evento).slice(0, 10),
+            time: event.horario || '',
+            location: event.local || '',
+            link: event.link || ''
+        }));
+        render();
+    }).catch(() => render());
 })();

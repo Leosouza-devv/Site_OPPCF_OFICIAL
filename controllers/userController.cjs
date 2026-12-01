@@ -1,16 +1,51 @@
-const path = require('path');
-const user = require(path.resolve(__dirname + '/../modelos/user.cjs'));
+'use strict';
 
-exports.createUser = (req, res) => {
-    const newUserData = req.body;
-    console.log(newUserData);
+const Usuario = require('../modelos/user.cjs');
+const { hashPassword, verifyPassword } = require('../utils/password.cjs');
+const { clearSessionCookie, setSessionCookie } = require('../utils/auth.cjs');
+const { HttpError, readId, readObject } = require('../utils/http.cjs');
 
-    const newUser = user.create(newUserData);
-    res.send(newUser);
-}
+exports.createUser = async (req, res) => {
+    const body = readObject(req.body);
+    const nome = typeof body.nome === 'string' ? body.nome.trim() : '';
+    const cidade = typeof body.cidade === 'string' ? body.cidade.trim() : '';
+    const perfil = typeof body.perfil === 'string' ? body.perfil.trim() : '';
+    const password = typeof body.password === 'string' ? body.password : '';
+    if (!nome || nome.length > 45) throw new HttpError(400, 'O nome é obrigatório e deve ter até 45 caracteres.');
+    if (!cidade || cidade.length > 100) throw new HttpError(400, 'A cidade é obrigatória e deve ter até 100 caracteres.');
+    if (perfil.length > 45) throw new HttpError(400, 'O perfil deve ter até 45 caracteres.');
+    if (password.length < 8 || password.length > 1024) throw new HttpError(400, 'A senha deve ter entre 8 e 1024 caracteres.');
+
+    const existing = await Usuario.getByName(nome);
+    if (existing) throw new HttpError(409, 'Já existe uma conta com este nome.');
+    const user = await Usuario.create({ nome, cidade, perfil: perfil || null, senha_hash: await hashPassword(password) });
+    setSessionCookie(res, user.id_usuario, req);
+    return res.status(201).json(user);
+};
+
+exports.login = async (req, res) => {
+    const body = readObject(req.body);
+    const nome = typeof body.nome === 'string' ? body.nome.trim() : '';
+    const password = typeof body.password === 'string' ? body.password : '';
+    if (!nome || !password) throw new HttpError(400, 'Informe seu nome e sua senha.');
+    const user = await Usuario.getByName(nome);
+    if (!user || !(await verifyPassword(password, user.senha_hash))) throw new HttpError(401, 'Nome ou senha incorretos.');
+    setSessionCookie(res, user.id_usuario, req);
+    const { senha_hash, ...safeUser } = user;
+    return res.json(safeUser);
+};
+
+exports.logout = async (req, res) => {
+    clearSessionCookie(res);
+    return res.status(204).end();
+};
+
+exports.getCurrentUser = async (req, res) => res.json(req.user);
 
 exports.getUser = async (req, res) => {
-    const userID = Number(req.params.userID); // Tratar dados
-    const getUser = await user.getByID(userID); // mudar nome
-    res.send(getUser);
-}
+    const requestedId = readId(req.params.userID);
+    if (requestedId !== req.user.id_usuario) throw new HttpError(403, 'Acesso não autorizado.');
+    const user = await Usuario.getByID(requestedId);
+    if (!user) throw new HttpError(404, 'Usuário não encontrado.');
+    return res.json(user);
+};

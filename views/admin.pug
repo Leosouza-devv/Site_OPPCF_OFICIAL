@@ -1,0 +1,182 @@
+extends layout
+
+block pageHead
+    link(rel="stylesheet", href="/css/admin.css")
+    script(src="/js/admin.js" defer)
+
+block content
+    main.conteudo.admin-page(data-admin-level=nivelAcesso data-general-admin=generalAdmin)
+        header.CabecalhoDoCorpoDoConteudo
+            .CabecalhoDaPaginaPresente
+                h1 Painel Administrativo
+            .CaminhoPercorrido
+                p
+                    a(href="/") Início
+                    span(aria-current="page") Painel Administrativo
+        section.admin-shell
+            p.admin-intro Olá, #{currentUser.nome}. Gerencie os conteúdos autorizados para sua conta.
+            p.admin-feedback(data-admin-feedback role="status" aria-live="polite")
+
+            if generalAdmin
+                nav.admin-tabs(role="tablist" aria-label="Áreas administrativas")
+                    button.admin-tab.active(type="button" role="tab" aria-selected="true" data-admin-tab="eventos") Eventos
+                    button.admin-tab(type="button" role="tab" aria-selected="false" data-admin-tab="indicadores") Dados e indicadores
+                    button.admin-tab(type="button" role="tab" aria-selected="false" data-admin-tab="linhas") Linhas de pesquisa
+                    button.admin-tab(type="button" role="tab" aria-selected="false" data-admin-tab="publicacoes") Publicações
+
+                section.admin-panel.active(data-admin-panel="eventos")
+                    h2 Gerenciar eventos
+                    form.admin-form(data-event-form)
+                        input(type="hidden" name="id_evento")
+                        label Título
+                            input(type="text" name="titulo" maxlength="200" required)
+                        label Descrição
+                            textarea(name="descricao" maxlength="5000" required rows="4")
+                        .admin-form-grid
+                            label Data
+                                input(type="date" name="data_evento" required)
+                            label Horário
+                                input(type="text" name="horario" maxlength="20" placeholder="14h")
+                            label Local
+                                input(type="text" name="local" maxlength="200")
+                            label Link
+                                input(type="url" name="link" maxlength="500" placeholder="https://")
+                        .admin-actions
+                            button.admin-primary(type="submit") Salvar evento
+                            button.admin-secondary(type="button" data-event-reset) Limpar
+                    h3 Eventos cadastrados
+                    div.admin-records(data-event-list)
+
+                section.admin-panel(data-admin-panel="indicadores" hidden)
+                    h2 Inserir dados e indicadores
+                    form.admin-form(data-indicator-form)
+                        input(type="hidden" name="id_dado")
+                        .admin-form-grid
+                            label Indicador
+                                input(type="text" name="indicador" maxlength="200" required)
+                            label Município
+                                input(type="text" name="municipio" maxlength="150" required)
+                            label Ano
+                                input(type="number" name="ano" min="1800" max="2200" required)
+                            label Valor
+                                input(type="number" name="valor" step="any" required)
+                            label Unidade
+                                input(type="text" name="unidade" maxlength="80")
+                            label Fonte
+                                input(type="text" name="fonte" maxlength="300")
+                        .admin-actions
+                            button.admin-primary(type="submit") Salvar dado
+                            button.admin-secondary(type="button" data-indicator-reset) Limpar
+                    h3 Dados cadastrados
+                    div.admin-records(data-indicator-list)
+
+                section.admin-panel(data-admin-panel="linhas" hidden)
+                    h2 Linhas de pesquisa
+                    form.admin-form.admin-line-create(data-line-create-form)
+                        h3 Criar nova linha
+                        label Nome
+                            input(type="text" name="nome" maxlength="200" required)
+                        label Resumo
+                            textarea(name="resumo" maxlength="1000" rows="3")
+                        .admin-form-grid
+                            label PDF (caminho ou URL)
+                                input(type="text" name="pdf_path" maxlength="200")
+                            label Orientador
+                                input(type="text" name="orientador" maxlength="100")
+                            label Orientandos
+                                input(type="text" name="orientandos" maxlength="1000")
+                            label Objetivos
+                                input(type="text" name="objetivos" maxlength="1000")
+                        button.admin-primary(type="submit") Criar linha
+                    label Selecionar linha para editar
+                        select(data-line-select)
+                            each line in lines
+                                option(value=line.id_linha)= `${line.id_linha} — ${line.nome}`
+                    form.admin-form(data-line-edit-form)
+                        label Nome
+                            input(type="text" name="nome" maxlength="200" required)
+                        label Resumo
+                            textarea(name="resumo" maxlength="1000" rows="3")
+                        .admin-form-grid
+                            label PDF (caminho ou URL)
+                                input(type="text" name="pdf_path" maxlength="200")
+                            label Orientador
+                                input(type="text" name="orientador" maxlength="100")
+                            label Orientandos
+                                input(type="text" name="orientandos" maxlength="1000")
+                            label Objetivos
+                                input(type="text" name="objetivos" maxlength="1000")
+                        .admin-actions
+                            button.admin-primary(type="submit") Salvar alterações
+                            if generalAdmin
+                                button.admin-danger(type="button" data-line-delete) Excluir linha
+
+                section.admin-panel(data-admin-panel="publicacoes" hidden)
+                    h2 Publicações das linhas
+                    form.admin-form(data-publication-form)
+                        input(type="hidden" name="id_publicacao")
+                        .admin-form-grid
+                            label Linha de pesquisa
+                                select(name="id_linha" required)
+                                    each line in lines
+                                        option(value=line.id_linha)= line.nome
+                            label Tipo
+                                input(type="text" name="tipo" maxlength="45" required)
+                            label Título
+                                input(type="text" name="titulo" maxlength="200" required)
+                            label Autores
+                                input(type="text" name="autores" maxlength="1000" required)
+                        label Resumo
+                            textarea(name="resumo" maxlength="3000" rows="3")
+                        label Abstract
+                            textarea(name="abstract" maxlength="3000" rows="3")
+                        label PDF (caminho ou URL)
+                            input(type="text" name="pdf_path" maxlength="200")
+                        .admin-actions
+                            button.admin-primary(type="submit") Salvar publicação
+                            button.admin-secondary(type="button" data-publication-reset) Limpar
+                    h3 Publicações cadastradas
+                    div.admin-records(data-publication-list)
+            else
+                section.admin-panel.active(data-admin-panel="linhas")
+                    h2 Minha linha de pesquisa
+                    label Linha autorizada
+                        select(data-line-select disabled)
+                            each line in lines
+                                option(value=line.id_linha)= `${line.id_linha} — ${line.nome}`
+                    form.admin-form(data-line-edit-form)
+                        label Nome
+                            input(type="text" name="nome" maxlength="200" required)
+                        label Resumo
+                            textarea(name="resumo" maxlength="1000" rows="3")
+                        .admin-form-grid
+                            label PDF (caminho ou URL)
+                                input(type="text" name="pdf_path" maxlength="200")
+                            label Orientador
+                                input(type="text" name="orientador" maxlength="100")
+                            label Orientandos
+                                input(type="text" name="orientandos" maxlength="1000")
+                            label Objetivos
+                                input(type="text" name="objetivos" maxlength="1000")
+                        button.admin-primary(type="submit") Salvar alterações
+                    h2 Publicações da minha linha
+                    form.admin-form(data-publication-form)
+                        input(type="hidden" name="id_publicacao")
+                        input(type="hidden" name="id_linha")
+                        .admin-form-grid
+                            label Tipo
+                                input(type="text" name="tipo" maxlength="45" required)
+                            label Título
+                                input(type="text" name="titulo" maxlength="200" required)
+                            label Autores
+                                input(type="text" name="autores" maxlength="1000" required)
+                        label Resumo
+                            textarea(name="resumo" maxlength="3000" rows="3")
+                        label Abstract
+                            textarea(name="abstract" maxlength="3000" rows="3")
+                        label PDF (caminho ou URL)
+                            input(type="text" name="pdf_path" maxlength="200")
+                        .admin-actions
+                            button.admin-primary(type="submit") Salvar publicação
+                            button.admin-secondary(type="button" data-publication-reset) Limpar
+                    div.admin-records(data-publication-list)

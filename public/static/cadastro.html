@@ -63,8 +63,9 @@
                 <div class="usuario-logado" data-user-auth hidden>
                     <button class="usuario-perfil-botao" data-profile-toggle type="button" aria-expanded="false"><span aria-hidden="true">●</span> <span>Olá, <span data-user-name></span></span></button>
                     <section class="usuario-menu" data-profile-menu hidden aria-label="Perfil do usuário">
-                        <div class="usuario-identidade"><span class="usuario-avatar" data-user-initial aria-hidden="true"></span><div><strong data-profile-name></strong><span data-profile-email></span></div></div>
-                        <dl class="usuario-dados"><div><dt>Data de nascimento</dt><dd data-profile-birth></dd></div><div><dt>Gênero</dt><dd data-profile-gender></dd></div><div><dt>Cidade</dt><dd data-profile-city></dd></div><div><dt>Raça/cor</dt><dd data-profile-race></dd></div></dl>
+                        <div class="usuario-identidade"><span class="usuario-avatar" data-user-initial aria-hidden="true"></span><div><strong data-profile-name></strong></div></div>
+                        <dl class="usuario-dados"><div><dt>Cidade</dt><dd data-profile-city></dd></div><div><dt>Perfil</dt><dd data-profile-type></dd></div></dl>
+                        <a class="usuario-admin-link" data-admin-link href="/admin" hidden>Painel Administrativo</a>
                         <button class="usuario-sair" data-user-logout type="button">Sair</button>
                     </section>
                 </div>
@@ -131,8 +132,8 @@
                     <section class="painel-acesso active" id="painel-login" role="tabpanel" aria-labelledby="tab-login">
                         <form action="#" method="POST" class="cadastro-form login-form" data-login-form novalidate>
                             <div class="form-group campo-completo">
-                                <label for="login-email">E-mail:</label>
-                                <input type="email" id="login-email" name="login_email" placeholder="Seu e-mail" autocomplete="email" required>
+                                <label for="login-nome">Nome:</label>
+                                <input type="text" id="login-nome" name="login_nome" placeholder="Seu nome" autocomplete="username" maxlength="45" required>
                             </div>
 
                             <div class="form-group campo-completo">
@@ -151,67 +152,32 @@
                         <form action="#" method="POST" class="cadastro-form" data-register-form novalidate>
                             <div class="form-grid">
                                 <div class="form-group">
-                                    <label for="nome-completo">Nome Completo:</label>
-                                    <input type="text" id="nome-completo" name="nome_completo" placeholder="Digite seu nome completo" autocomplete="name" required>
+                                    <label for="nome-completo">Nome:</label>
+                                    <input type="text" id="nome-completo" name="nome" placeholder="Digite seu nome" autocomplete="name" maxlength="45" required>
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="email-cadastro">E-mail:</label>
-                                    <input type="email" id="email-cadastro" name="email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+                                    <label for="cidade">Cidade:</label>
+                                    <input type="text" id="cidade" name="cidade" placeholder="Ex: Vassouras" maxlength="100" autocomplete="address-level2" required>
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="campo-nascimento">Data de Nascimento:</label>
-                                    <input type="date" id="campo-nascimento" name="data_nascimento" required>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="genero">Gênero / Identidade:</label>
-                                    <select id="genero" name="genero" required>
-                                        <option value="">Selecione uma opção</option>
-                                        <option value="feminino">Feminino</option>
-                                        <option value="masculino">Masculino</option>
-                                        <option value="nao-binario">Não-binário</option>
-                                        <option value="outro">Outro</option>
-                                        <option value="prefiro-nao-informar">Prefiro não informar</option>
-                                    </select>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="cidade-estado">Cidade / Estado onde reside:</label>
-                                    <input type="text" id="cidade-estado" name="cidade_estado" placeholder="Ex: Vassouras - RJ" required>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="campo-raca-cor">Raça / Cor:</label>
-                                    <select id="campo-raca-cor" name="raca_cor" required>
-                                        <option value="">Selecione uma opção</option>
-                                        <option value="branca">Branca</option>
-                                        <option value="preta">Preta</option>
-                                        <option value="parda">Parda</option>
-                                        <option value="amarela">Amarela</option>
-                                        <option value="indigena">Indígena</option>
-                                        <option value="prefiro-nao-informar">Prefiro não informar</option>
-                                    </select>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="senha">Criar Senha:</label>
-                                    <input type="password" id="senha" name="senha" placeholder="Crie uma senha segura" autocomplete="new-password" required>
+                                    <label for="senha">Senha:</label>
+                                    <input type="password" id="senha" name="password" placeholder="Crie uma senha segura" autocomplete="new-password" minlength="8" required>
                                 </div>
 
                                 <div class="form-group">
                                     <label for="confirmar-senha">Confirmar Senha:</label>
-                                    <input type="password" id="confirmar-senha" name="confirmar_senha" placeholder="Repita a senha" autocomplete="new-password" required>
+                                    <input type="password" id="confirmar-senha" name="confirmar_senha" placeholder="Repita a senha" autocomplete="new-password" minlength="8" required>
                                 </div>
 
                                 <div class="form-group campo-completo">
                                     <label for="perfil">Qual seu perfil? (Opcional):</label>
                                     <select id="perfil" name="perfil">
                                         <option value="">Selecione uma opção</option>
-                                        <option value="cidadao-comunidade-geral">Cidadão / Comunidade Geral</option>
+                                        <option value="comunidade">Cidadão / Comunidade Geral</option>
                                         <option value="estudante">Estudante</option>
-                                        <option value="pesquisador-professor">Pesquisador / Professor</option>
+                                        <option value="pesquisador">Pesquisador / Professor</option>
                                         <option value="gestor-publico">Gestor Público</option>
                                     </select>
                                 </div>
@@ -219,7 +185,7 @@
 
                             <div class="checkbox-group">
                                 <input type="checkbox" id="aceite-termos" name="aceite_termos" required>
-                                <label for="aceite-termos">Li e concordo com os termos de uso. (Seus dados pessoais estão protegidos e serão utilizados estritamente para mapeamento estatístico de alcance das pesquisas)</label>
+                                <label for="aceite-termos">Li e concordo com a <a href="/legal/privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>. Consulte também o <a href="/legal/ia" target="_blank" rel="noopener noreferrer">Termo de Uso Ético de IA</a>, aplicável ao uso de IA nas atividades do projeto.</label>
                             </div>
 
                             <div class="cadastro-acoes">
@@ -229,7 +195,7 @@
                         </form>
                     </section>
                 </div>
-                <p class="aviso-demonstracao">Versão demonstrativa: as informações ficam armazenadas somente neste navegador e não são enviadas a um banco de dados. Use dados fictícios. Não informe dados pessoais reais ou sensíveis; este armazenamento local não oferece proteção adequada.</p>
+                <p class="aviso-demonstracao">O cadastro solicita somente nome, cidade e senha. O perfil é opcional. A senha é armazenada como hash e não pode ser consultada em texto legível.</p>
             </div>
         </section>
     </main>

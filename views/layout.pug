@@ -1,0 +1,129 @@
+doctype html
+html(lang="pt-BR")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title= pageTitle || 'OPPCF'
+        script(src="/js/botaoScrollTopo.js" defer)
+        script(src="/js/Cabecalho.js" defer)
+        script(src="/js/usuario.js" defer)
+        script(src="/js/rodape.js" defer)
+        script(src="/js/cookies.js" defer)
+        link(rel="stylesheet", href="/css/variaveisCss.css")
+        link(rel="stylesheet", href="/css/reset.css")
+        link(rel="stylesheet", href="/css/cabecalho.css")
+        link(rel="stylesheet", href="/css/usuario.css")
+        link(rel="stylesheet", href="/css/rodape.css")
+        link(rel="stylesheet", href="/css/ScrollTopo.css")
+        link(rel="stylesheet", href="/css/CabecalhoDoCorpoDoConteudo.css")
+        link(rel="stylesheet", href="/css/cookies.css")
+        link(rel="stylesheet", href="/css/estrutura_geral_texto.css")
+        script(src="https://kit.fontawesome.com/66e2119c78.js" crossorigin="anonymous")
+        link(rel="stylesheet", href="https://fonts.googleapis.com/icon?family=Material+Icons")
+        block pageHead
+    body
+        header.cabecalho
+            .conteudo_cabecalho
+                .logo
+                    a(href="/", aria-label="Voltar para a página inicial")
+                        img(src="/assets/imagens/Logo.svg", alt="Logo do OPPCF")
+                        h3 OPPCF
+                nav.navegacao_desktop
+                    ul.desk_div
+                        li.desk_a
+                            a(href="/")
+                                img(src="/assets/imagens/home (1) 1.svg", alt="")
+                                span Início
+                        li.desk_a
+                            a(href="/linhas")
+                                img(src="/assets/imagens/LinhaDePesquisa.svg", alt="")
+                                span Linhas de pesquisa
+                        li.desk_a
+                            a(href="/eventos")
+                                img(src="/assets/imagens/Eventos.svg", alt="")
+                                span Eventos
+                        li.desk_a
+                            a(href="/dados")
+                                img.icone-dados(src="/assets/imagens/icone-dados.jpg", alt="")
+                                span Dados
+                .usuario-area(data-user-root)
+                    a.usuario-acesso(data-user-access href="/cadastro.html?tab=cadastro") Criar conta
+                    .usuario-logado(data-user-auth hidden)
+                        button.usuario-perfil-botao(data-profile-toggle type="button" aria-expanded="false")
+                            span(aria-hidden="true") &#9679;
+                            |  Olá, 
+                            span(data-user-name)
+                        section.usuario-menu(data-profile-menu hidden aria-label="Perfil do usuário")
+                            .usuario-identidade
+                                span.usuario-avatar(data-user-initial aria-hidden="true")
+                                div
+                                    strong(data-profile-name)
+                            dl.usuario-dados
+                                div: dt Cidade
+                                    dd(data-profile-city)
+                                div: dt Perfil
+                                    dd(data-profile-type)
+                            a.usuario-admin-link(data-admin-link href="/admin" hidden) Painel Administrativo
+                            button.usuario-sair(data-user-logout type="button") Sair
+                input#menu-check(type="checkbox")
+                label.lebel_hamburguer(for="menu-check")
+                    #abrir(onclick="menu();")
+        nav.menu_mobile
+            .mob_a
+                ul.desk_div
+                    li.desk_a(style="--a_mobile1: 3;")
+                        a(href="/")
+                            img(src="/assets/imagens/home (1) 1.svg", alt="")
+                            span Início
+                    li.desk_a(style="--a_mobile1: 2.5;")
+                        a(href="/linhas")
+                            img(src="/assets/imagens/LinhaDePesquisa.svg", alt="")
+                            span Linhas de pesquisa
+                    li.desk_a(style="--a_mobile1: 2;")
+                        a(href="/eventos")
+                            img(src="/assets/imagens/Eventos.svg", alt="")
+                            span Eventos
+                    li.desk_a(style="--a_mobile1: 1.5;")
+                        a(href="/dados")
+                            img.icone-dados(src="/assets/imagens/icone-dados.jpg", alt="")
+                            span Dados
+        .botaoTopo
+            .BT(onclick="scrolltopo()")
+                span(aria-hidden="true") &#8593;
+        block content
+        footer.rodape#rodape
+            section.rodapeInformacoes
+                .rodapeInstitucional
+                    h3 Institucional
+                    p: strong Grupo de pesquisa: 
+                        | Observatório de Políticas Públicas do Centro-Sul Fluminense
+                    p: strong Instituição: 
+                        | Instituto Federal do Rio de Janeiro (IFRJ) - Campus Eng. Paulo de Frontin
+                    p: strong Coordenação: 
+                        | Rodrigo dos Santos Borges
+                .rodapeSuporte
+                    h3 Suporte
+                    a(href="/legal/privacidade") Políticas de Privacidade
+                    a(href="/legal/ia") Termo de uso ético de Inteligência Artificial - IA
+                    a(href="https://mail.google.com/mail/?view=cm&fs=1&to=geografia.cepf@ifrj.edu.br" target="_blank" rel="noopener noreferrer") Fale conosco
+                .rodapeFinanciamentoApoio
+                    h3 Financiamento e apoio
+                    div
+                        a(href="https://www.ifrj.edu.br/" target="_blank" rel="noopener noreferrer" aria-label="Site do IFRJ")
+                            img(src="/assets/imagens/logo-instituto.svg" alt="Logo do IFRJ")
+                        a(href="https://www.faperj.br/" target="_blank" rel="noopener noreferrer" aria-label="Site da FAPERJ")
+                            img(src="/assets/imagens/logo_faperj.svg" alt="Logo da FAPERJ")
+                        a(href="https://portal-adm.cnpq.br/" target="_blank" rel="noopener noreferrer" aria-label="Site do CNPq")
+                            img(src="/assets/imagens/cnpq-logo.svg" alt="Logo do CNPq")
+            section.rodapeCopy
+                div
+                    .copy: p &copy; 
+                        span#dateCopy
+                        |  OPPCF - Todos os direitos reservados.
+                    .rodapeRedes
+                        p Siga-nos na web
+                        nav.rodape_redes_sociais
+                            a.a_redes(href="" aria-label="Facebook"): i.fa-brands.fa-facebook
+                            a.a_redes(href="" aria-label="Instagram"): i.fa-brands.fa-instagram
+                            a.a_redes(href="" aria-label="YouTube"): i.fa-brands.fa-youtube
+        section#cookies

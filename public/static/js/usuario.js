@@ -1,52 +1,14 @@
 'use strict';
 
 (() => {
-    const USERS_KEY = 'oppcf_demo_users_v1';
-    const SESSION_KEY = 'oppcf_demo_session_v1';
+    let currentUser = null;
     const EMPTY = 'Não informado';
-    const normalizeEmail = (value) => value.trim().toLocaleLowerCase('pt-BR');
-
-    function readUsers() {
-        try {
-            const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-            return Array.isArray(users) ? users : [];
-        } catch (_) { return []; }
-    }
-
-    function getSessionUser() {
-        try {
-            const session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
-            if (!session || typeof session.userId !== 'string') return null;
-            const user = readUsers().find((item) => item.id === session.userId);
-            if (!user || !user.name || !user.email) {
-                sessionStorage.removeItem(SESSION_KEY);
-                return null;
-            }
-            return user;
-        } catch (_) { return null; }
-    }
-
-    function bytesToBase64(bytes) {
-        return btoa(String.fromCharCode(...new Uint8Array(bytes)));
-    }
-
-    function base64ToBytes(value) {
-        return Uint8Array.from(atob(value), (char) => char.charCodeAt(0));
-    }
-
-    async function hashPassword(password, salt) {
-        const encodedSalt = salt || bytesToBase64(crypto.getRandomValues(new Uint8Array(16)));
-        const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
-        const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: base64ToBytes(encodedSalt), iterations: 120000, hash: 'SHA-256' }, key, 256);
-        return { salt: encodedSalt, hash: bytesToBase64(bits) };
-    }
-
-    async function verifyPassword(password, credentials) {
-        const result = await hashPassword(password, credentials.salt);
-        const expected = base64ToBytes(credentials.hash);
-        const actual = base64ToBytes(result.hash);
-        return expected.length === actual.length && expected.every((byte, index) => byte === actual[index]);
-    }
+    const PROFILE_LABELS = {
+        comunidade: 'Cidadão / Comunidade Geral',
+        estudante: 'Estudante',
+        pesquisador: 'Pesquisador / Professor',
+        'gestor-publico': 'Gestor Público'
+    };
 
     function showFeedback(node, message, isError) {
         if (!node) return;
@@ -56,9 +18,10 @@
     }
 
     function fieldError(input, message) {
+        if (!input) return;
         const group = input.closest('.form-group');
         let hint = group && group.querySelector('.mensagem-campo');
-        if (group && !hint) {
+        if (group && !hint && message) {
             hint = document.createElement('small');
             hint.className = 'mensagem-campo';
             hint.id = `${input.id}-erro`;
@@ -76,29 +39,25 @@
         }
     }
 
-    function switchTab(tab) {
-        const target = document.querySelector(`[data-tab="${tab}"]`);
-        if (target) target.click();
-    }
-
-    function displayValue(value) { return value ? String(value) : EMPTY; }
-
     function updateHeader() {
-        const user = getSessionUser();
         document.querySelectorAll('[data-user-root]').forEach((root) => {
             const access = root.querySelector('[data-user-access]');
             const auth = root.querySelector('[data-user-auth]');
-            if (access) access.hidden = Boolean(user);
-            if (auth) auth.hidden = !user;
-            if (!user) return;
-            root.querySelector('[data-user-name]').textContent = user.name.split(/\s+/)[0];
-            root.querySelector('[data-profile-name]').textContent = user.name;
-            root.querySelector('[data-profile-email]').textContent = user.email;
-            root.querySelector('[data-user-initial]').textContent = user.name.trim().charAt(0).toLocaleUpperCase('pt-BR');
-            root.querySelector('[data-profile-birth]').textContent = displayValue(user.birthDate);
-            root.querySelector('[data-profile-gender]').textContent = displayValue(user.genderLabel);
-            root.querySelector('[data-profile-city]').textContent = displayValue(user.city);
-            root.querySelector('[data-profile-race]').textContent = displayValue(user.raceLabel);
+            const adminLink = root.querySelector('[data-admin-link]');
+            if (access) access.hidden = Boolean(currentUser);
+            if (auth) auth.hidden = !currentUser;
+            if (adminLink) adminLink.hidden = !currentUser || Number(currentUser.nivel_acesso) < 1;
+            if (!currentUser) return;
+            const firstName = root.querySelector('[data-user-name]');
+            const name = root.querySelector('[data-profile-name]');
+            const initial = root.querySelector('[data-user-initial]');
+            const city = root.querySelector('[data-profile-city]');
+            const profile = root.querySelector('[data-profile-type]');
+            if (firstName) firstName.textContent = currentUser.nome.split(/\s+/)[0];
+            if (name) name.textContent = currentUser.nome;
+            if (initial) initial.textContent = currentUser.nome.trim().charAt(0).toLocaleUpperCase('pt-BR');
+            if (city) city.textContent = currentUser.cidade || EMPTY;
+            if (profile) profile.textContent = PROFILE_LABELS[currentUser.perfil] || currentUser.perfil || EMPTY;
         });
     }
 
@@ -122,12 +81,20 @@
             if (!event.target.closest('[data-user-root]')) closeMenus();
         });
         document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenus(); });
-        document.querySelectorAll('[data-user-logout]').forEach((button) => button.addEventListener('click', () => {
-            sessionStorage.removeItem(SESSION_KEY);
+        document.querySelectorAll('[data-user-logout]').forEach((button) => button.addEventListener('click', async () => {
+            try { await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }); } catch (_) { /* continua o logout visual */ }
+            currentUser = null;
             closeMenus();
             updateHeader();
-            window.location.assign(new URL('index.html', document.baseURI).href);
+            window.location.assign('/');
         }));
+    }
+
+    async function readApiError(response) {
+        try {
+            const body = await response.json();
+            return body.error || 'Não foi possível concluir a solicitação.';
+        } catch (_) { return 'Não foi possível conectar ao servidor.'; }
     }
 
     function bindAccessForms() {
@@ -141,47 +108,38 @@
             registration.addEventListener('submit', async (event) => {
                 event.preventDefault();
                 showFeedback(feedback, '', false);
-                const name = registration.elements.nome_completo.value.trim();
-                const emailInput = registration.elements.email;
-                const email = normalizeEmail(emailInput.value);
-                const birthDate = registration.elements.data_nascimento.value;
-                const gender = registration.elements.genero.value;
-                const city = registration.elements.cidade_estado.value.trim();
-                const race = registration.elements.raca_cor.value;
-                const passwordInput = registration.elements.senha;
-                const confirmInput = registration.elements.confirmar_senha;
+                const nome = registration.elements.nome.value.trim();
+                const cidade = registration.elements.cidade.value.trim();
+                const password = registration.elements.password.value;
+                const confirm = registration.elements.confirmar_senha.value;
+                const perfil = registration.elements.perfil.value;
+                const consent = registration.elements.aceite_termos.checked;
                 let valid = true;
-                const required = [[registration.elements.nome_completo, name], [emailInput, email], [registration.elements.data_nascimento, birthDate], [registration.elements.genero, gender], [registration.elements.cidade_estado, city], [registration.elements.raca_cor, race], [passwordInput, passwordInput.value], [confirmInput, confirmInput.value]];
-                required.forEach(([input, value]) => {
+                [[registration.elements.nome, nome], [registration.elements.cidade, cidade], [registration.elements.password, password], [registration.elements.confirmar_senha, confirm]].forEach(([input, value]) => {
                     const message = value ? '' : 'Este campo é obrigatório.';
                     fieldError(input, message);
                     if (message) valid = false;
                 });
-                if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fieldError(emailInput, 'Informe um e-mail válido.'); valid = false; }
-                const birth = birthDate ? new Date(`${birthDate}T00:00:00`) : null;
-                if (birthDate && (Number.isNaN(birth.getTime()) || birth > new Date() || birth.getFullYear() < 1900)) { fieldError(registration.elements.data_nascimento, 'Informe uma data de nascimento válida.'); valid = false; }
-                if (passwordInput.value && passwordInput.value.length < 8) { fieldError(passwordInput, 'A senha deve ter pelo menos 8 caracteres.'); valid = false; }
-                if (confirmInput.value && confirmInput.value !== passwordInput.value) { fieldError(confirmInput, 'As senhas não coincidem.'); valid = false; }
-                if (!registration.elements.aceite_termos.checked) {
-                    showFeedback(feedback, 'É necessário concordar com os termos para continuar.', true);
-                    valid = false;
-                }
-                let users;
-                try { users = readUsers(); localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
-                catch (_) { showFeedback(feedback, 'O armazenamento local está indisponível neste navegador.', true); return; }
-                if (email && users.some((user) => normalizeEmail(user.email) === email)) { fieldError(emailInput, 'Já existe uma conta demonstrativa com este e-mail.'); valid = false; }
+                if (nome.length > 45) { fieldError(registration.elements.nome, 'Use até 45 caracteres.'); valid = false; }
+                if (cidade.length > 100) { fieldError(registration.elements.cidade, 'Use até 100 caracteres.'); valid = false; }
+                if (password.length < 8) { fieldError(registration.elements.password, 'A senha deve ter pelo menos 8 caracteres.'); valid = false; }
+                if (confirm && confirm !== password) { fieldError(registration.elements.confirmar_senha, 'As senhas não coincidem.'); valid = false; }
+                if (!consent) { showFeedback(feedback, 'Leia e aceite os termos para continuar.', true); valid = false; }
                 if (!valid) return;
-                if (!crypto.subtle || !crypto.getRandomValues) { showFeedback(feedback, 'Este navegador não oferece a API criptográfica necessária. Abra a página em HTTPS ou localhost.', true); return; }
+
                 try {
-                    const credential = await hashPassword(passwordInput.value);
-                    const user = { id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`, name, email, birthDate, gender, genderLabel: registration.elements.genero.selectedOptions[0].textContent.trim(), city, race, raceLabel: registration.elements.raca_cor.selectedOptions[0].textContent.trim(), password: credential, createdAt: new Date().toISOString() };
-                    users.push(user);
-                    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+                    const response = await fetch('/api/user', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'same-origin',
+                        body: JSON.stringify({ nome, cidade, password, perfil })
+                    });
+                    if (!response.ok) { showFeedback(feedback, await readApiError(response), true); return; }
+                    currentUser = await response.json();
                     registration.reset();
-                    switchTab('login');
-                    document.querySelector('#login-email').value = email;
-                    showFeedback(document.querySelector('[data-login-feedback]'), 'Cadastro demonstrativo criado. Entre com seu e-mail e senha.', false);
-                } catch (_) { showFeedback(feedback, 'Não foi possível salvar o cadastro neste navegador.', true); }
+                    updateHeader();
+                    showFeedback(feedback, 'Conta criada com sucesso.', false);
+                } catch (_) { showFeedback(feedback, 'Não foi possível conectar ao servidor. Tente novamente.', true); }
             });
         }
 
@@ -191,35 +149,45 @@
             login.addEventListener('submit', async (event) => {
                 event.preventDefault();
                 showFeedback(feedback, '', false);
-                const emailInput = login.elements.login_email;
+                const nomeInput = login.elements.login_nome;
                 const passwordInput = login.elements.login_senha;
-                const email = normalizeEmail(emailInput.value);
-                fieldError(emailInput, email ? '' : 'Informe seu e-mail.');
+                const nome = nomeInput.value.trim();
+                fieldError(nomeInput, nome ? '' : 'Informe seu nome.');
                 fieldError(passwordInput, passwordInput.value ? '' : 'Informe sua senha.');
-                if (!email || !passwordInput.value) return;
-                let users;
-                try { users = readUsers(); } catch (_) { users = []; }
-                const user = users.find((item) => normalizeEmail(item.email) === email);
-                let matches = false;
-                try { matches = Boolean(user && user.password && await verifyPassword(passwordInput.value, user.password)); } catch (_) { matches = false; }
-                if (!matches) { showFeedback(feedback, 'Não foi possível entrar. Verifique seu e-mail e sua senha.', true); return; }
-                try { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ userId: user.id })); }
-                catch (_) { showFeedback(feedback, 'Não foi possível iniciar a sessão neste navegador.', true); return; }
-                window.location.assign(new URL('index.html', document.baseURI).href);
+                if (!nome || !passwordInput.value) return;
+                try {
+                    const response = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'same-origin',
+                        body: JSON.stringify({ nome, password: passwordInput.value })
+                    });
+                    if (!response.ok) { showFeedback(feedback, await readApiError(response), true); return; }
+                    currentUser = await response.json();
+                    updateHeader();
+                    showFeedback(feedback, 'Login realizado.', false);
+                    window.location.assign('/');
+                } catch (_) { showFeedback(feedback, 'Não foi possível conectar ao servidor. Tente novamente.', true); }
             });
         }
 
-        const params = new URLSearchParams(window.location.search);
-        const registrationTab = document.querySelector('[data-tab="cadastro"]');
-        if (params.get('tab') === 'cadastro') {
-            if (registrationTab) registrationTab.click();
+        if (new URLSearchParams(window.location.search).get('tab') === 'cadastro') {
+            document.querySelector('[data-tab="cadastro"]')?.click();
         }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    async function initialize() {
+        // Remove cadastros e credenciais do fluxo demonstrativo local anterior.
+        try { localStorage.removeItem('oppcf_demo_users_v1'); } catch (_) { /* armazenamento indisponível */ }
+        try { sessionStorage.removeItem('oppcf_demo_session_v1'); } catch (_) { /* armazenamento indisponível */ }
+        try {
+            const response = await fetch('/api/user/me', { credentials: 'same-origin', cache: 'no-store' });
+            if (response.ok) currentUser = await response.json();
+        } catch (_) { /* o site público continua disponível sem autenticação */ }
         updateHeader();
         bindProfileMenu();
         bindAccessForms();
-        window.addEventListener('storage', updateHeader);
-    });
+    }
+
+    document.addEventListener('DOMContentLoaded', initialize);
 })();
