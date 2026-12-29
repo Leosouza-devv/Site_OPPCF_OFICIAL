@@ -8,20 +8,32 @@ function levelOf(user) {
     return Number.isInteger(level) && level > 0 ? level : 0;
 }
 
+function isGeneralAdmin(user) { return levelOf(user) === 1; }
+
+function managedLineId(user) {
+    if (user && Object.prototype.hasOwnProperty.call(user, 'id_linha_admin')) {
+        const linked = Number(user.id_linha_admin);
+        return Number.isSafeInteger(linked) && linked > 0 ? linked : null;
+    }
+    const assigned = Number(user?.id_linha_admin);
+    if (Number.isSafeInteger(assigned) && assigned > 0) return assigned;
+    const legacyLevel = levelOf(user);
+    return legacyLevel >= 2 ? legacyLevel - 1 : null;
+}
+
 function requireAdminPage(req, res, next) {
-    if (!req.user || levelOf(req.user) < 1) return res.status(403).send('Acesso administrativo não autorizado.');
+    if (!req.user || (levelOf(req.user) < 1 && !managedLineId(req.user))) return res.status(403).send('Acesso administrativo não autorizado.');
     return next();
 }
 
 function requireGeneralAdmin(req, res, next) {
-    if (levelOf(req.user) !== 1) return res.status(403).json({ error: 'Ação permitida somente ao Administrador Geral.' });
+    if (!isGeneralAdmin(req.user)) return res.status(403).json({ error: 'Ação permitida somente ao Administrador Geral.' });
     return next();
 }
 
 function canManageLine(user, lineId) {
-    const level = levelOf(user);
-    if (level === 1) return true;
-    return level >= 2 && Number(lineId) === level - 1;
+    if (isGeneralAdmin(user)) return true;
+    return managedLineId(user) === Number(lineId);
 }
 
 function requireLineManagerFromParam(paramName = 'linhaID') {
@@ -37,11 +49,9 @@ function requireLineManagerFromParam(paramName = 'linhaID') {
 
 async function authorizePublicationTarget(req, res, next) {
     try {
-        const level = levelOf(req.user);
-        if (level === 1) return next();
-        if (level < 2) return res.status(403).json({ error: 'Acesso administrativo não autorizado.' });
-
-        const ownLineId = level - 1;
+        if (isGeneralAdmin(req.user)) return next();
+        const ownLineId = managedLineId(req.user);
+        if (!ownLineId) return res.status(403).json({ error: 'Acesso administrativo não autorizado.' });
         let publication;
         if (req.params.publicacaoID) {
             publication = await Publicacao.getByID(readId(req.params.publicacaoID));
@@ -60,4 +70,4 @@ async function authorizePublicationTarget(req, res, next) {
     } catch (error) { return next(error); }
 }
 
-module.exports = { canManageLine, levelOf, requireAdminPage, requireGeneralAdmin, requireLineManagerFromParam, authorizePublicationTarget };
+module.exports = { canManageLine, isGeneralAdmin, levelOf, managedLineId, requireAdminPage, requireGeneralAdmin, requireLineManagerFromParam, authorizePublicationTarget };

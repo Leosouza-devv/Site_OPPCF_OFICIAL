@@ -38,7 +38,7 @@ exports.login = async (req, res) => {
     const password = typeof body.password === 'string' ? body.password : '';
     if (!nome || !password) throw new HttpError(400, 'Informe seu nome e sua senha.');
     const user = await Usuario.getByName(nome);
-    if (!user || !(await verifyPassword(password, user.senha_hash))) throw new HttpError(401, 'Nome ou senha incorretos.');
+    if (!user || Number(user.ativo) !== 1 || !(await verifyPassword(password, user.senha_hash))) throw new HttpError(401, 'Nome ou senha incorretos.');
     setSessionCookie(res, user.id_usuario, req);
     const { senha_hash, ...safeUser } = user;
     return res.json(safeUser);

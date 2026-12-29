@@ -8,6 +8,7 @@ BEGIN
     DECLARE n INT DEFAULT 0;
     DECLARE duplicates_found INT DEFAULT 0;
     DECLARE duplicate_emails_found INT DEFAULT 0;
+    DECLARE duplicate_line_admins_found INT DEFAULT 0;
     DECLARE orphaned_publications INT DEFAULT 0;
     DECLARE col_type TEXT;
 
@@ -26,6 +27,10 @@ BEGIN
     IF n=0 THEN ALTER TABLE usuarios ADD COLUMN perfil VARCHAR(45) NULL; END IF;
     SELECT COUNT(*) INTO n FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='usuarios' AND column_name='nivel_acesso';
     IF n=0 THEN ALTER TABLE usuarios ADD COLUMN nivel_acesso INT NULL DEFAULT 0; END IF;
+    SELECT COUNT(*) INTO n FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='usuarios' AND column_name='id_linha_admin';
+    IF n=0 THEN ALTER TABLE usuarios ADD COLUMN id_linha_admin INT NULL; END IF;
+    SELECT COUNT(*) INTO n FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='usuarios' AND column_name='ativo';
+    IF n=0 THEN ALTER TABLE usuarios ADD COLUMN ativo TINYINT(1) NOT NULL DEFAULT 1; END IF;
     UPDATE usuarios SET nivel_acesso=0 WHERE nivel_acesso IS NULL;
 
     -- Colunas antigas continuam presentes e seus tipos permanecem. Só se retira NOT NULL
@@ -47,6 +52,9 @@ BEGIN
     SELECT COUNT(*) INTO n FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='usuarios' AND index_name='uq_usuarios_email';
     SELECT COUNT(*) INTO duplicate_emails_found FROM (SELECT email FROM usuarios WHERE email IS NOT NULL GROUP BY email HAVING COUNT(*)>1) d;
     IF n=0 AND duplicate_emails_found=0 THEN ALTER TABLE usuarios ADD UNIQUE KEY uq_usuarios_email (email); END IF;
+    SELECT COUNT(*) INTO n FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='usuarios' AND index_name='uq_usuarios_linha_admin';
+    SELECT COUNT(*) INTO duplicate_line_admins_found FROM (SELECT id_linha_admin FROM usuarios WHERE id_linha_admin IS NOT NULL GROUP BY id_linha_admin HAVING COUNT(*)>1) d;
+    IF n=0 AND duplicate_line_admins_found=0 THEN ALTER TABLE usuarios ADD UNIQUE KEY uq_usuarios_linha_admin (id_linha_admin); END IF;
 
     -- Conteúdo e identificadores ausentes são acrescentados sem apagar os registros existentes.
     SELECT COUNT(*) INTO n FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='linhas' AND column_name='resumo';
@@ -59,6 +67,14 @@ BEGIN
     IF n=0 THEN ALTER TABLE linhas ADD COLUMN orientandos VARCHAR(1000) NULL; END IF;
     SELECT COUNT(*) INTO n FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='linhas' AND column_name='objetivos';
     IF n=0 THEN ALTER TABLE linhas ADD COLUMN objetivos VARCHAR(1000) NULL; END IF;
+    UPDATE usuarios u JOIN linhas l ON l.id_linha=u.nivel_acesso-1
+        SET u.id_linha_admin=l.id_linha WHERE u.nivel_acesso>=2 AND u.id_linha_admin IS NULL;
+    SELECT COUNT(*) INTO n FROM information_schema.referential_constraints
+      WHERE constraint_schema=DATABASE() AND table_name='usuarios' AND constraint_name='fk_usuarios_linha_admin';
+    IF n=0 THEN
+        ALTER TABLE usuarios ADD CONSTRAINT fk_usuarios_linha_admin FOREIGN KEY (id_linha_admin)
+            REFERENCES linhas(id_linha) ON UPDATE CASCADE ON DELETE SET NULL;
+    END IF;
 
     SELECT COUNT(*) INTO n FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='publicacoes' AND column_name='resumo';
     IF n=0 THEN ALTER TABLE publicacoes ADD COLUMN resumo VARCHAR(3000) NULL; END IF;

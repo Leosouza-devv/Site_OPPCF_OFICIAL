@@ -16,12 +16,21 @@
             const date = new Date(`${day}T00:00:00Z`);
             const formattedDate = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
             const link = event.link && /^https?:\/\//i.test(event.link) ? `<a class="evento-link" href="${escapeHtml(event.link)}" target="_blank" rel="noopener noreferrer">Acessar link</a>` : '';
-            return `<article class="evento-card"><div class="evento-data"><span>${escapeHtml(formattedDate)}</span>${event.horario ? `<span>${escapeHtml(event.horario)}</span>` : ''}</div><div class="evento-detalhes"><h3>${escapeHtml(event.titulo)}</h3><p>${escapeHtml(event.descricao)}</p>${event.local ? `<p class="evento-local"><strong>Local:</strong> ${escapeHtml(event.local)}</p>` : ''}${link}</div></article>`;
+            const images = (event.galeria || []).map((image) => `<img class="evento-imagem" src="${escapeHtml(image.caminho)}" alt="Registro do evento ${escapeHtml(event.titulo)}" loading="lazy">`).join('');
+            const cover = event.imagem_url && !event.galeria?.some((image) => image.caminho === event.imagem_url) ? `<img class="evento-imagem" src="${escapeHtml(event.imagem_url)}" alt="Registro do evento ${escapeHtml(event.titulo)}" loading="lazy">` : '';
+            return `<article class="evento-card">${cover}${images}<div class="evento-data"><span>${escapeHtml(formattedDate)}</span>${event.horario ? `<span>${escapeHtml(event.horario)}</span>` : ''}</div><div class="evento-detalhes"><h3>${escapeHtml(event.titulo)}</h3><p>${escapeHtml(event.descricao)}</p>${event.local ? `<p class="evento-local"><strong>Local:</strong> ${escapeHtml(event.local)}</p>` : ''}${event.organizacao ? `<p><strong>Organização:</strong> ${escapeHtml(event.organizacao)}</p>` : ''}${event.participantes ? `<p><strong>Participantes:</strong> ${escapeHtml(event.participantes)}</p>` : ''}${link}</div></article>`;
         }).join('');
     };
     fetch('/api/eventos', { cache: 'no-store' }).then(async (response) => {
         if (!response.ok) throw new Error('Falha na API');
-        render(await response.json());
+        const rows = await response.json();
+        const enriched = await Promise.all(rows.map(async (event) => {
+            try {
+                const galleryResponse = await fetch(`/api/eventos/${event.id_evento}/imagens`, { cache: 'no-store' });
+                return { ...event, galeria: galleryResponse.ok ? await galleryResponse.json() : [] };
+            } catch (_) { return { ...event, galeria: [] }; }
+        }));
+        render(enriched);
     }).catch(() => {
         count.textContent = 'Indisponível';
         list.innerHTML = '<article class="evento-vazio"><h3>Agenda indisponível</h3><p>Não foi possível carregar os eventos. Tente novamente mais tarde.</p></article>';

@@ -10,7 +10,7 @@ router.get('/api/linha', controller.listLinhas);
 router.get('/api/linha/:linhaID', controller.getLinhaApi);
 router.post('/api/linha', requireAuthentication, requireGeneralAdmin, controller.createLinha);
 router.put('/api/linha/:linhaID', requireAuthentication, requireLineManagerFromParam(), controller.updateLinha);
-router.delete('/api/linha/:linhaID', requireAuthentication, requireLineManagerFromParam(), controller.deleteLinha);
+router.delete('/api/linha/:linhaID', requireAuthentication, requireGeneralAdmin, controller.deleteLinha);
 router.get('/linha/:linhaID', controller.getLinha);
 
 module.exports = router;

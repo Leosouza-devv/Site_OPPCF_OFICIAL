@@ -28,3 +28,20 @@
 .admin-record-actions { display: flex; flex: 0 0 auto; gap: 8px; }
 .admin-empty { color: #687975; }
 @media (max-width: 640px) { .admin-form-grid { grid-template-columns: 1fr; } .admin-record { flex-direction: column; } .admin-record-actions { width: 100%; } .admin-record-actions button { flex: 1; } }
+.admin-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 18px 0 26px;
+}
+
+.admin-overview-card {
+    padding: 18px;
+    border: 1px solid #dce7e2;
+    border-radius: 8px;
+    background: #f8fbf9;
+}
+
+.admin-overview-card h3 { margin: 0 0 10px; font-size: 1rem; }
+.admin-overview-card strong { color: #155e59; font-size: 1.8rem; }
+.admin-overview-card p { margin: 6px 0 0; }

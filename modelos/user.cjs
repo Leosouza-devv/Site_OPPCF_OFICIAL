@@ -23,6 +23,26 @@ class Usuario {
         const [rows] = await db.query(queries.getUserByID, [id]);
         return rows[0] || null;
     }
+
+    static async listForAdmin() {
+        const [rows] = await db.query('SELECT u.id_usuario, u.nome, u.email, u.nivel_acesso, u.id_linha_admin, u.ativo, l.nome AS linha_nome FROM usuarios u LEFT JOIN linhas l ON l.id_linha = u.id_linha_admin ORDER BY u.nivel_acesso DESC, u.nome');
+        return rows;
+    }
+
+    static async setAccess(id, nivel, lineId) {
+        const [result] = await db.query('UPDATE usuarios SET nivel_acesso = ?, id_linha_admin = ? WHERE id_usuario = ?', [nivel, lineId, id]);
+        return result.affectedRows > 0;
+    }
+
+    static async lineAdminExists(lineId, exceptUserId) {
+        const [rows] = await db.query('SELECT id_usuario FROM usuarios WHERE id_linha_admin = ? AND id_usuario <> ? LIMIT 1', [lineId, exceptUserId]);
+        return Boolean(rows[0]);
+    }
+
+    static async setActive(id, active) {
+        const [result] = await db.query('UPDATE usuarios SET ativo = ? WHERE id_usuario = ?', [active ? 1 : 0, id]);
+        return result.affectedRows > 0;
+    }
 }
 
 module.exports = Usuario;

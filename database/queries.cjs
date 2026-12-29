@@ -2,9 +2,9 @@
 
 module.exports = {
     createUser: `INSERT INTO usuarios (nome, email, data_nascimento, senha_hash, cidade, perfil, nivel_acesso) VALUES (?, ?, ?, ?, ?, ?, 0)`,
-    getUserByName: `SELECT id_usuario, nome, senha_hash, cidade, perfil, nivel_acesso FROM usuarios WHERE nome = ? LIMIT 1`,
+    getUserByName: `SELECT id_usuario, nome, senha_hash, cidade, perfil, nivel_acesso, id_linha_admin, ativo FROM usuarios WHERE nome = ? LIMIT 1`,
     getUserByEmail: `SELECT id_usuario FROM usuarios WHERE email = ? LIMIT 1`,
-    getUserByID: `SELECT id_usuario, nome, cidade, perfil, nivel_acesso FROM usuarios WHERE id_usuario = ? LIMIT 1`,
+    getUserByID: `SELECT id_usuario, nome, cidade, perfil, nivel_acesso, id_linha_admin, ativo FROM usuarios WHERE id_usuario = ? LIMIT 1`,
 
     createLinha: `INSERT INTO linhas (nome, resumo, pdf_path, orientador, orientandos, objetivos) VALUES (?, ?, ?, ?, ?, ?)`,
     listLinhas: `SELECT id_linha, nome, resumo, pdf_path, orientador, orientandos, objetivos FROM linhas ORDER BY nome, id_linha`,

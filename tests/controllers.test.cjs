@@ -20,7 +20,7 @@ function response() {
 }
 
 test('CRUD de eventos valida data e encaminha dados normalizados ao modelo', async () => {
-    const original = { create: Evento.create, update: Evento.update, delete: Evento.delete };
+    const original = { create: Evento.create, update: Evento.update, delete: Evento.delete, images: Evento.images };
     try {
         Evento.create = async (data) => ({ id_evento: 7, ...data });
         const res = response();
@@ -33,6 +33,7 @@ test('CRUD de eventos valida data e encaminha dados normalizados ao modelo', asy
         await eventos.update({ params: { eventID: '7' }, body: { titulo: 'Atualizado', descricao: 'x', data_evento: '2026-05-11' } }, updated);
         assert.equal(updated.payload.id_evento, 7);
         Evento.delete = async () => true;
+        Evento.images = async () => [];
         const removed = response(); await eventos.remove({ params: { eventID: '7' } }, removed);
         assert.equal(removed.statusCode, 204);
     } finally { Object.assign(Evento, original); }
@@ -75,6 +76,9 @@ test('admin de linha só administra o próprio id; geral administra qualquer lin
     assert.equal(canManageLine({ nivel_acesso: 3 }, 1), false);
     assert.equal(canManageLine({ nivel_acesso: 1 }, 999), true);
     assert.equal(canManageLine({ nivel_acesso: 0 }, 1), false);
+    assert.equal(canManageLine({ nivel_acesso: 2, id_linha_admin: 4 }, 4), true);
+    assert.equal(canManageLine({ nivel_acesso: 2, id_linha_admin: 4 }, 1), false);
+    assert.equal(canManageLine({ nivel_acesso: 2, id_linha_admin: null }, 1), false);
 });
 
 test('publicações exigem uma linha existente antes da persistência', async () => {
@@ -96,7 +100,7 @@ test('cadastro, login e logout usam cookie e nunca retornam o hash de senha', as
         Usuario.getByName = async (nome) => stored?.nome === nome ? stored : null;
         Usuario.getByEmail = async (email) => stored?.email === email ? stored : null;
         Usuario.create = async (data) => {
-            stored = { id_usuario: 15, nome: data.nome, email: data.email, data_nascimento: data.data_nascimento, cidade: data.cidade, perfil: data.perfil, nivel_acesso: 0, senha_hash: data.senha_hash };
+            stored = { id_usuario: 15, nome: data.nome, email: data.email, data_nascimento: data.data_nascimento, cidade: data.cidade, perfil: data.perfil, nivel_acesso: 0, ativo: 1, senha_hash: data.senha_hash };
             return { id_usuario: 15, nome: data.nome, cidade: data.cidade, perfil: data.perfil, nivel_acesso: 0 };
         };
         const res = Object.assign(response(), { cookieValue: '', cookie(name, value) { this.cookieValue = `${name}=${value}`; return this; }, clearCookie(name) { this.cleared = name; return this; }, end() { this.ended = true; return this; } });
@@ -106,6 +110,8 @@ test('cadastro, login e logout usam cookie e nunca retornam o hash de senha', as
         const logged = response(); logged.cookie = res.cookie;
         await userController.login({ body: { nome: 'Teste', password: 'Senha_segura_123' }, secure: true }, logged);
         assert.equal(logged.statusCode, 200); assert.equal(JSON.stringify(logged.payload).includes('senha_hash'), false);
+        stored.ativo = 0;
+        await assert.rejects(() => userController.login({ body: { nome: 'Teste', password: 'Senha_segura_123' }, secure: true }, response()), { status: 401 });
         const logout = Object.assign(response(), { clearCookie(name) { this.cleared = name; return this; }, end() { this.ended = true; return this; } });
         await userController.logout({}, logout); assert.equal(logout.statusCode, 204); assert.equal(logout.cleared, 'oppcf_session');
     } finally { Usuario.getByName = oldByName; Usuario.getByEmail = oldByEmail; Usuario.create = oldCreate; }

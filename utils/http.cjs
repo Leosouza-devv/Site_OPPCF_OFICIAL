@@ -14,7 +14,7 @@ async function requireAuthentication(req, res, next) {
     if (!userId) return res.status(401).json({ error: 'Autenticação necessária.' });
     try {
         req.user = await require('../modelos/user.cjs').getByID(userId);
-        if (!req.user) return res.status(401).json({ error: 'Autenticação necessária.' });
+        if (!req.user || Number(req.user.ativo) !== 1) return res.status(401).json({ error: 'Autenticação necessária.' });
         return next();
     } catch (error) {
         return next(error);

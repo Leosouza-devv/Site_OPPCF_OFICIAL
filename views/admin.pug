@@ -16,15 +16,53 @@ block content
         section.admin-shell
             p.admin-intro Olá, #{currentUser.nome}. Gerencie os conteúdos autorizados para sua conta.
             p.admin-feedback(data-admin-feedback role="status" aria-live="polite")
+            section.admin-panel.active(data-admin-panel="visao" data-admin-overview aria-label="Visão geral do painel")
+                h2 Visão geral
+                .admin-overview-grid(data-overview-grid)
 
             if generalAdmin
                 nav.admin-tabs(role="tablist" aria-label="Áreas administrativas")
-                    button.admin-tab.active(type="button" role="tab" aria-selected="true" data-admin-tab="eventos") Eventos
+                    button.admin-tab.active(type="button" role="tab" aria-selected="true" data-admin-tab="visao") Visão geral
+                    button.admin-tab(type="button" role="tab" aria-selected="false" data-admin-tab="eventos") Eventos
                     button.admin-tab(type="button" role="tab" aria-selected="false" data-admin-tab="indicadores") Dados e indicadores
                     button.admin-tab(type="button" role="tab" aria-selected="false" data-admin-tab="linhas") Linhas de pesquisa
                     button.admin-tab(type="button" role="tab" aria-selected="false" data-admin-tab="publicacoes") Publicações
+                    button.admin-tab(type="button" role="tab" aria-selected="false" data-admin-tab="administradores") Administradores
+                    button.admin-tab(type="button" role="tab" aria-selected="false" data-admin-tab="configuracoes") Configurações institucionais
 
-                section.admin-panel.active(data-admin-panel="eventos")
+                section.admin-panel(data-admin-panel="configuracoes" hidden)
+                    h2 Informações institucionais do rodapé
+                    form.admin-form(data-site-settings-form)
+                        label Nome do grupo de pesquisa
+                            input(type="text" name="grupo_pesquisa" maxlength="200" required)
+                        label Instituição
+                            input(type="text" name="instituicao" maxlength="200" required)
+                        label Coordenação
+                            input(type="text" name="coordenacao" maxlength="150" required)
+                        button.admin-primary(type="submit") Salvar informações
+
+                section.admin-panel(data-admin-panel="administradores" hidden)
+                    h2 Acessos administrativos
+                    p.admin-intro Promova uma conta existente. Administradores de linha ficam vinculados pelo ID da linha selecionada.
+                    form.admin-form(data-admin-user-form)
+                        label Usuário
+                            select(name="userID" required data-admin-user-select)
+                        .admin-form-grid
+                            label Nível de acesso
+                                select(name="role" data-admin-role)
+                                    option(value="common") Usuário comum
+                                    option(value="general") Administrador geral
+                                    option(value="line") Administrador de linha
+                            label Linha administrada
+                                select(name="id_linha" data-admin-user-line hidden)
+                                    each line in lines
+                                        option(value=line.id_linha)= line.nome
+                        .admin-actions
+                            button.admin-primary(type="submit") Salvar permissão
+                    h3 Contas cadastradas
+                    div.admin-records(data-admin-user-list)
+
+                section.admin-panel(data-admin-panel="eventos" hidden)
                     h2 Gerenciar eventos
                     form.admin-form(data-event-form)
                         input(type="hidden" name="id_evento")
@@ -41,11 +79,27 @@ block content
                                 input(type="text" name="local" maxlength="200")
                             label Link
                                 input(type="url" name="link" maxlength="500" placeholder="https://")
+                            label Organização responsável
+                                input(type="text" name="organizacao" maxlength="200")
+                            label Participantes / equipe
+                                input(type="text" name="participantes" maxlength="2000")
+                            label Status
+                                select(name="status")
+                                    option(value="rascunho") Rascunho
+                                    option(value="publicado") Publicado
+                                    option(value="arquivado") Arquivado
                         .admin-actions
                             button.admin-primary(type="submit") Salvar evento
                             button.admin-secondary(type="button" data-event-reset) Limpar
                     h3 Eventos cadastrados
                     div.admin-records(data-event-list)
+                    form.admin-form(data-event-image-form)
+                        h3 Fotografias do evento selecionado
+                        input(type="hidden" name="id_evento")
+                        label Imagem JPEG, PNG ou WebP (máximo 6 MB)
+                            input(type="file" name="imagem" accept="image/jpeg,image/png,image/webp" required)
+                        button.admin-primary(type="submit") Enviar imagem
+                    div.admin-records(data-event-image-list)
 
                 section.admin-panel(data-admin-panel="indicadores" hidden)
                     h2 Inserir dados e indicadores
@@ -87,6 +141,13 @@ block content
                                 input(type="text" name="orientandos" maxlength="1000")
                             label Objetivos
                                 input(type="text" name="objetivos" maxlength="1000")
+                            label Identificação visual (caminho em /assets)
+                                input(type="text" name="imagem_url" maxlength="500" placeholder="/assets/imagens/icone.svg")
+                            label Status
+                                select(name="status")
+                                    option(value="rascunho") Rascunho
+                                    option(value="publicado") Publicado
+                                    option(value="arquivado") Arquivado
                         button.admin-primary(type="submit") Criar linha
                     label Selecionar linha para editar
                         select(data-line-select)
@@ -106,6 +167,13 @@ block content
                                 input(type="text" name="orientandos" maxlength="1000")
                             label Objetivos
                                 input(type="text" name="objetivos" maxlength="1000")
+                            label Identificação visual (caminho em /assets)
+                                input(type="text" name="imagem_url" maxlength="500" placeholder="/assets/imagens/icone.svg")
+                            label Status
+                                select(name="status")
+                                    option(value="rascunho") Rascunho
+                                    option(value="publicado") Publicado
+                                    option(value="arquivado") Arquivado
                         .admin-actions
                             button.admin-primary(type="submit") Salvar alterações
                             if generalAdmin
@@ -132,6 +200,22 @@ block content
                             textarea(name="abstract" maxlength="3000" rows="3")
                         label PDF (caminho ou URL)
                             input(type="text" name="pdf_path" maxlength="200")
+                        label Conteúdo complementar
+                            textarea(name="conteudo" maxlength="12000" rows="5")
+                        .admin-form-grid
+                            label Data de publicação
+                                input(type="date" name="data_publicacao")
+                            label Fonte / referência
+                                input(type="text" name="fonte" maxlength="500")
+                            label Link externo
+                                input(type="url" name="link_externo" maxlength="500" placeholder="https://")
+                            label Imagem de capa (caminho em /assets)
+                                input(type="text" name="imagem_capa" maxlength="500")
+                            label Status
+                                select(name="status")
+                                    option(value="rascunho") Rascunho
+                                    option(value="publicado") Publicado
+                                    option(value="arquivado") Arquivado
                         .admin-actions
                             button.admin-primary(type="submit") Salvar publicação
                             button.admin-secondary(type="button" data-publication-reset) Limpar
@@ -158,6 +242,13 @@ block content
                                 input(type="text" name="orientandos" maxlength="1000")
                             label Objetivos
                                 input(type="text" name="objetivos" maxlength="1000")
+                            label Identificação visual (caminho em /assets)
+                                input(type="text" name="imagem_url" maxlength="500")
+                            label Status
+                                select(name="status")
+                                    option(value="rascunho") Rascunho
+                                    option(value="publicado") Publicado
+                                    option(value="arquivado") Arquivado
                         button.admin-primary(type="submit") Salvar alterações
                     h2 Publicações da minha linha
                     form.admin-form(data-publication-form)
@@ -176,6 +267,22 @@ block content
                             textarea(name="abstract" maxlength="3000" rows="3")
                         label PDF (caminho ou URL)
                             input(type="text" name="pdf_path" maxlength="200")
+                        label Conteúdo complementar
+                            textarea(name="conteudo" maxlength="12000" rows="5")
+                        .admin-form-grid
+                            label Data de publicação
+                                input(type="date" name="data_publicacao")
+                            label Fonte / referência
+                                input(type="text" name="fonte" maxlength="500")
+                            label Link externo
+                                input(type="url" name="link_externo" maxlength="500" placeholder="https://")
+                            label Imagem de capa (caminho em /assets)
+                                input(type="text" name="imagem_capa" maxlength="500")
+                            label Status
+                                select(name="status")
+                                    option(value="rascunho") Rascunho
+                                    option(value="publicado") Publicado
+                                    option(value="arquivado") Arquivado
                         .admin-actions
                             button.admin-primary(type="submit") Salvar publicação
                             button.admin-secondary(type="button" data-publication-reset) Limpar

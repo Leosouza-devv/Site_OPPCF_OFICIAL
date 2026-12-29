@@ -12,6 +12,8 @@ block content
                     span(aria-current="page")= nome
         section.linha-section.linha-apresentacao
             .linha-conteudo
+                if imagem_url
+                    img.linha-imagem(src=imagem_url alt=`Identificação visual de ${nome}` loading="lazy")
                 p= resumo
                 if pdf_path
                     .projeto-submissao
@@ -41,7 +43,15 @@ block content
                         article.integrante-card
                             h3= publicacao.titulo
                             p= publicacao.autores
+                            if publicacao.data_publicacao
+                                time(datetime=publicacao.data_publicacao)= publicacao.data_publicacao
                             if publicacao.resumo
                                 p= publicacao.resumo
+                            if publicacao.conteudo
+                                p= publicacao.conteudo
+                            if publicacao.fonte
+                                p= `Fonte: ${publicacao.fonte}`
                             if publicacao.pdf_path
                                 a(href=publicacao.pdf_path target="_blank" rel="noopener noreferrer") Acessar publicação
+                            if publicacao.link_externo
+                                a(href=publicacao.link_externo target="_blank" rel="noopener noreferrer") Acessar link externo

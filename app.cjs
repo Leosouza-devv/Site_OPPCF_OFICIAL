@@ -6,6 +6,7 @@ require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const app = express();
 const staticRoot = path.join(__dirname, 'public/static');
+const assetRoot = path.resolve(process.env.OPPCF_ASSETS_DIR || path.join(__dirname, 'public/assets'));
 const { errorHandler } = require('./utils/http.cjs');
 
 app.set('views', path.join(__dirname, 'views'));
@@ -29,6 +30,7 @@ app.use((req, res, next) => {
 });
 
 app.use(express.static(staticRoot));
+app.use('/assets', express.static(assetRoot, { dotfiles: 'deny', index: false, setHeaders: (res) => res.setHeader('X-Content-Type-Options', 'nosniff') }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(require('./routers/legalRouter.cjs'));

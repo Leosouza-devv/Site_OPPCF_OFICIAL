@@ -20,11 +20,13 @@
   "scripts": {
     "start": "node app.cjs",
     "build": "node scripts/build.cjs",
-    "test": "node --test"
+    "test": "node --test",
+    "hash:password": "node scripts/hash-password.cjs"
   },
   "dependencies": {
     "dotenv": "^18.0.0",
     "express": "^5.2.1",
+    "multer": "^2.5.0",
     "mysql2": "^3.24.6",
     "pug": "^3.0.4"
   }

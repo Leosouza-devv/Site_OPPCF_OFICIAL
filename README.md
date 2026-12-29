@@ -25,22 +25,25 @@ O segredo de sessão assina o cookie HTTP-only. Se estiver ausente, o servidor r
 
 ## Banco e migrações
 
-Faça um backup/exportação SQL antes de qualquer alteração no banco real. Preview e Publish compartilham o mesmo banco na GoDaddy; alterações e cadastros no Preview podem aparecer no site publicado.
+Faça backup/exportação SQL antes de alterar o banco real. Preview e Publish compartilham o mesmo banco na GoDaddy.
 
-- Banco novo e vazio: importe **somente** `database/schema.sql`.
-- Banco legado com tabela `usuarios` e colunas antigas (`email`, `id_acesso`): faça backup e execute manualmente `database/migrations/001_usuarios_legados.sql` em MySQL 8. A migração adiciona `data_nascimento`, preserva os valores de e-mail, mantém as colunas legadas e seus dados, torna `email` e `id_acesso` opcionais para contas antigas e cria as tabelas aditivas se faltarem. Não importe `schema.sql` como substituto da migração de usuários.
-- A migração só cria restrições únicas de nome e e-mail quando não encontra duplicidades; resolva duplicidades manualmente após inspeção se alguma restrição for ignorada. Também verifica publicações órfãs e cria a FK quando os dados permitem. Se houver órfãos, revise-os e use o comando comentado no final do SQL depois de corrigi-los.
+- Banco novo e vazio: importe somente `database/schema.sql`.
+- Banco legado: depois do backup, execute na ordem `database/migrations/001_usuarios_legados.sql`, `database/migrations/002_conteudo_e_imagens.sql`, `database/migrations/003_configuracoes_site.sql`. As migrações preservam dados e são manuais; a aplicação nunca as executa no start. A migração 001 adiciona dados de perfil, vínculo explícito de administradores de linha e estado ativo. A 002 adiciona status de publicação e imagens dos eventos. A 003 cria as configurações institucionais editáveis.
+- A migração 001 só adiciona índices únicos de nome/e-mail se não encontrar duplicidades. Ela associa permissões antigas às linhas pelo nível existente; revise contas e eventuais órfãos antes de promover administradores.
 
-A migração preserva usuários antigos, mas não converte automaticamente contas legadas para login pelo novo campo `nome`. Verifique nomes e hashes de senha manualmente antes de habilitar essas contas; não invente senha nem sobrescreva dados para fazê-las entrar.
+## Primeiro administrador geral
 
-## Primeiro administrador
+Não há senha padrão nem credenciais no repositório. Em terminal privado, execute `npm run hash:password`; a senha é digitada sem eco e o script imprime um hash scrypt. Copie o hash para `sql/provision-admin-example.sql`, substitua nome, e-mail, data de nascimento e cidade, revise os valores, faça backup e execute o SQL manualmente uma única vez. Entre com o nome e senha definidos e abra `/admin`.
 
-1. Cadastre uma conta pelo formulário público e confirme que consegue entrar.
-2. Faça backup do banco e, no cliente SQL, confira a linha pelo nome escolhido.
-3. Promova manualmente apenas essa conta: `UPDATE usuarios SET nivel_acesso = 1 WHERE nome = 'NOME_ESCOLHIDO';` Confira o nome e o número de linhas afetadas antes de executar.
+Na aba **Administradores**, atribua contas existentes como comuns, administrador geral ou administrador de uma linha selecionada. O vínculo fica gravado em `usuarios.id_linha_admin`, não em IDs codificados no JavaScript. O painel bloqueia contas inativas. Administradores de linha só editam sua própria linha e publicações; o geral administra eventos, usuários e todas as linhas.
 
-Nível `0` é usuário comum; `1` é Administrador Geral; `id_linha + 1` administra somente a linha correspondente e suas publicações. O painel fica em `/admin`. Eventos e indicadores próprios são geridos somente pelo Administrador Geral.
+## Conteúdo e imagens
 
+Linhas, publicações e eventos têm status `rascunho`, `publicado` e `arquivado`. APIs públicas e homepage mostram somente conteúdo publicado; os registros antigos recebem status publicado na migração para preservar a exibição. O painel geral inclui visão geral, linhas, publicações, eventos, administradores e configurações institucionais do rodapé.
+
+Eventos aceitam até 20 imagens JPEG, PNG ou WebP de até 6 MB cada. O servidor verifica a assinatura, gera nome aleatório e grava metadados em `evento_imagens`. A GoDaddy informa que `public/assets` é o diretório a usar para arquivos que precisam persistir entre deploys; o padrão deste projeto é `public/assets/uploads/eventos`. `OPPCF_ASSETS_DIR` permite apontar para um diretório persistente montado. [Ajuda oficial da GoDaddy sobre arquivos persistentes no Node.js Hosting](https://www.godaddy.com/help/upload-my-ai-generated-app-to-nodejs-hosting-42987).
+
+Fluxo de uso: promova contas na aba **Administradores**; crie uma linha e publique quando revisada; gerencie as publicações da linha e seus status; crie um evento, selecione-o e envie fotografias. O painel pede confirmação antes de exclusões.
 ## Preview, publicação e backup
 
 Configure as variáveis em Preview e Publish, rode build/start conforme a interface da hospedagem e confira `/health`, páginas públicas, login e `/admin` no Preview. Como ambos os ambientes usam o mesmo banco, faça testes CRUD somente com dados autorizados e remova os registros de teste pelo painel antes de publicar. Confirme backup recente, schema/migração corretos, HTTPS, credenciais e segredo persistente antes de publicar. Este repositório não publica automaticamente.
