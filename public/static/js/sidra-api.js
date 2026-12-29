@@ -24,13 +24,7 @@ window.SidraAPI = (() => {
         return { data, savedAt, cached: false };
     }
 
-    function parseSidraValue(raw) {
-        if (raw === null || raw === undefined) return null;
-        const value = String(raw).trim();
-        if (!value || value === '...' || value === '-' || value === 'X') return null;
-        const parsed = Number(value.replace(/\s/g, '').replace(/,(?=\d{1,2}$)/, '.'));
-        return Number.isFinite(parsed) ? parsed : null;
-    }
+    const parseSidraValue = window.parseSidraValue;
 
     async function metadata(indicator, signal) {
         return cachedJson(`${API_ROOT}/${indicator.table}/metadados`, signal);

@@ -6,10 +6,11 @@ const config = {
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD || process.env.DB_PASS,
-    database: process.env.DB_NAME || process.env.DB,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
     charset: 'utf8mb4',
     waitForConnections: true,
+    dateStrings: true,
     connectionLimit: Number(process.env.DB_CONNECTION_LIMIT) || 5,
     queueLimit: 0
 };
@@ -17,8 +18,9 @@ const config = {
 let pool;
 
 function getPool() {
-    if (!config.host || !config.user || !config.password || !config.database) {
-        throw new Error('Configure DB_HOST, DB_USER, DB_PASSWORD e DB_NAME no ambiente.');
+    const missing = ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'].filter((name) => !process.env[name]);
+    if (missing.length) {
+        throw new Error(`Configuração MySQL ausente: ${missing.join(', ')}.`);
     }
     if (!pool) pool = mysql.createPool(config);
     return pool;

@@ -13,14 +13,16 @@
   "license": "ISC",
   "author": "",
   "type": "commonjs",
+  "engines": {
+    "node": "22.x"
+  },
   "main": "app.cjs",
   "scripts": {
     "start": "node app.cjs",
-    "build": "echo build",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node scripts/build.cjs",
+    "test": "node --test"
   },
   "dependencies": {
-    "body-parser": "^2.3.0",
     "dotenv": "^18.0.0",
     "express": "^5.2.1",
     "mysql2": "^3.24.6",

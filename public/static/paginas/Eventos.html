@@ -131,28 +131,18 @@
             <p>Este espaço reúne atividades acadêmicas promovidas ou acompanhadas pelo Observatório e suas linhas de pesquisa. Consulte os próximos encontros ou registre um evento para organizar a divulgação.</p>
         </section>
 
-        <section class="eventos-layout" aria-label="Eventos e cadastro de eventos">
+        <section class="eventos-layout" aria-label="Agenda de eventos">
             <div class="eventos-listagem">
                 <div class="eventos-titulo"><div><p class="eventos-eyebrow">AGENDA DO OBSERVATÓRIO</p><h2>Eventos</h2></div><span class="eventos-contagem" data-event-count>0 eventos</span></div>
                 <div class="eventos-lista" data-event-list aria-live="polite"></div>
             </div>
 
             <aside class="eventos-form-card">
-                <h2>Adicionar evento</h2>
-                <p class="eventos-form-intro">Preencha as informações para registrar uma atividade nesta agenda.</p>
-                <form data-event-form>
-                    <div class="evento-campo"><label for="evento-titulo">Título do evento</label><input id="evento-titulo" name="title" type="text" maxlength="120" required></div>
-                    <div class="evento-campo"><label for="evento-descricao">Descrição</label><textarea id="evento-descricao" name="description" rows="4" maxlength="600" required></textarea></div>
-                    <div class="evento-campo"><label for="evento-data">Data</label><input id="evento-data" name="date" type="date" required></div>
-                    <div class="evento-campo"><label for="evento-horario">Horário</label><input id="evento-horario" name="time" type="time"></div>
-                    <div class="evento-campo"><label for="evento-local">Local ou formato</label><input id="evento-local" name="location" type="text" maxlength="120" placeholder="Ex.: IFRJ, Campus Eng. Paulo de Frontin"></div>
-                    <div class="evento-campo"><label for="evento-link">Link de inscrição ou transmissão (opcional)</label><input id="evento-link" name="link" type="url" placeholder="https://"></div>
-                    <button class="evento-botao" type="submit">Adicionar à agenda</button>
-                    <p class="evento-feedback" data-event-feedback role="status" aria-live="polite"></p>
-                </form>
+                <h2>Gerenciamento</h2>
+                <p class="eventos-form-intro">Os eventos são publicados pela equipe administrativa do Observatório.</p>
+                <a class="evento-botao" href="/admin">Acessar painel administrativo</a>
             </aside>
         </section>
-        <p class="eventos-aviso">Modelo demonstrativo: os eventos adicionados ficam salvos somente neste navegador e não são publicados para outros visitantes. Para uma agenda compartilhada, será necessário conectar o site a um serviço de armazenamento.</p>
 
     </main>
 

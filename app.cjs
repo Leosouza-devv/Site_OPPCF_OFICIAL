@@ -10,9 +10,23 @@ const { errorHandler } = require('./utils/http.cjs');
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'pug');
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
 
 app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));
+
+const requiredEnvironment = ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'APP_SESSION_SECRET'];
+const missingEnvironment = requiredEnvironment.filter((name) => !process.env[name]);
+if (missingEnvironment.length) console.error(`[config] Variáveis obrigatórias ausentes: ${missingEnvironment.join(', ')}`);
+app.get('/health', (req, res) => res.status(200).json({ status: 'ok' }));
+app.use((req, res, next) => {
+    if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) || !req.headers.origin) return next();
+    try {
+        if (new URL(req.headers.origin).host !== req.get('host')) return res.status(403).json({ error: 'Origem da requisição não autorizada.' });
+    } catch (_) { return res.status(403).json({ error: 'Origem da requisição inválida.' }); }
+    return next();
+});
 
 app.use(express.static(staticRoot));
 app.use(express.static(path.join(__dirname, 'public')));

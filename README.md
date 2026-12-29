@@ -1,47 +1,52 @@
-# Documentação site OPPCF
-Site oficial do Observatório de Políticas Públicas do Centro-Sul Fluminense
+# OPPCF
 
-## Ferramentas
-- HTML + CSS + JS -> frontend
-- NodeJS + Express -> backend
-- MySQL -> banco de dados
-- Dotenv -> Variáveis
-- Pug -> Templates
+Site do Observatório de Políticas Públicas do Centro-Sul Fluminense. A aplicação usa Node.js 22, Express, Pug e MySQL com `mysql2/promise`.
 
-## Como testar
-Para instalar os pacotes de package.json:
-> npm install
+## Desenvolvimento local
 
-Para iniciar o express:
-> node app.cjs
+Instale Node.js 22 e MySQL. Copie `.env.example` para `.env`, preencha os dados de um banco local e crie a estrutura inicial com `database/schema.sql`. Depois execute:
 
-Com o express em funcionamento, abrir o localhost com o PORT indicado em `.env`, ou 3000.
-
-## MySQL na GoDaddy
-
-O backend usa `mysql2/promise` com pool de conexões. Configure as variáveis abaixo no `.env` local ou no painel de variáveis do ambiente Node.js. Use os dados exibidos no cPanel/GoDaddy; não publique o arquivo `.env`.
-
-```env
-PORT=3000
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=usuario_mysql
-DB_PASSWORD=senha_mysql
-DB_NAME=nome_do_banco
-DB_CONNECTION_LIMIT=5
-APP_SESSION_SECRET=gere_uma_chave_aleatoria_longa
+```sh
+npm ci
+npm run build
+npm test
+npm start
 ```
 
-Quando a aplicação Node e o MySQL estão na mesma hospedagem cPanel, a GoDaddy orienta usar `localhost` como host. Para conexão remota, use o hostname do banco e permita o IP de saída do servidor Node em **cPanel → Databases → Remote MySQL**. Uma conexão remota a partir do computador de desenvolvimento exige liberar o IP público desse computador. O endereço e a disponibilidade de acesso remoto dependem do produto GoDaddy contratado.
+A aplicação atende `PORT` (3000 localmente) e `/health` retorna somente `{ "status": "ok" }`. O `npm start` não executa migrações SQL. Nunca versione `.env` ou credenciais.
 
-Para criar o banco, importe somente `database/schema.sql` no banco MySQL criado no painel da GoDaddy. Esse arquivo cria a estrutura atual; ele não migra nem altera dados de tabelas antigas. A aplicação não cria nem altera tabelas automaticamente.
+## GoDaddy Node.js Hosting
 
-O cadastro grava nome, cidade, perfil opcional e hash scrypt da senha. Como o login identifica a conta pelo nome, nomes precisam ser únicos. A sessão é mantida por cookie HTTP-only e requer HTTPS em produção.
+Use o produto **Node.js Hosting gerenciado** e selecione Node.js 22.x, a branch `teste`, e a raiz do repositório como diretório da aplicação. `package.json` define `app.cjs` como entrada e `npm start` como comando de inicialização. A porta é lida de `process.env.PORT`.
 
-## Acesso administrativo
+Cadastre no painel de variáveis/segredos do ambiente as cinco variáveis fornecidas pela plataforma: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`. Não substitua `DB_HOST` por `localhost` sem que o painel indique esse endereço. Cadastre também `APP_SESSION_SECRET` manualmente como valor aleatório forte, estável e privado; mantenha o mesmo valor em reinicializações. Preview e Publish precisam de suas variáveis de ambiente configuradas. Não dependa de `.env` em produção.
 
-`usuarios.nivel_acesso` é `0` por padrão. O valor `1` identifica o Administrador Geral. Para as demais permissões, o nível corresponde ao `id_linha + 1`: nível `2` administra a linha de ID `1`, nível `3` a linha de ID `2` e assim por diante. Ao cadastrar novas linhas, o vínculo acompanha o ID criado. Atribua níveis administrativos manualmente a contas de confiança no MySQL; o cadastro público nunca recebe esse valor do cliente.
+O segredo de sessão assina o cookie HTTP-only. Se estiver ausente, o servidor registra diagnóstico e inicia, mas autenticação fica indisponível até a configuração ser corrigida. A configuração incompleta do banco também é reportada nos logs; a conexão real só é estabelecida quando uma rota precisa do banco.
 
-O painel fica em `/admin`. O Administrador Geral gerencia eventos, dados/indicadores, linhas e publicações. Administradores de linha só alteram sua linha e suas publicações. A autorização também é aplicada nas rotas da API. O esquema SQL cria ainda as tabelas `eventos` e `dados_indicadores` usadas pelo painel.
+## Banco e migrações
 
-Em bancos existentes, adicione a coluna de permissão com `ALTER TABLE usuarios ADD COLUMN nivel_acesso INT NULL DEFAULT 0;`. Importe também `database/schema.sql` para criar as tabelas aditivas de eventos e indicadores; comandos `CREATE TABLE IF NOT EXISTS` preservam tabelas e linhas já existentes.
+Faça um backup/exportação SQL antes de qualquer alteração no banco real. Preview e Publish compartilham o mesmo banco na GoDaddy; alterações e cadastros no Preview podem aparecer no site publicado.
+
+- Banco novo e vazio: importe **somente** `database/schema.sql`.
+- Banco legado com tabela `usuarios` e colunas antigas (`email`, `id_acesso`): faça backup e execute manualmente `database/migrations/001_usuarios_legados.sql` em MySQL 8. A migração adiciona colunas do modelo atual, mantém as colunas legadas e seus dados, torna `email` e `id_acesso` opcionais e cria as tabelas aditivas se faltarem. Não importe `schema.sql` como substituto da migração de usuários.
+- A migração só cria a restrição única de `usuarios.nome` quando não encontra nomes duplicados; resolva duplicidades manualmente após inspeção se ela for ignorada. Também verifica publicações órfãs e cria a FK quando os dados permitem. Se houver órfãos, revise-os e use o comando comentado no final do SQL depois de corrigi-los.
+
+A migração preserva usuários antigos, mas não converte automaticamente contas legadas para login pelo novo campo `nome`. Verifique nomes e hashes de senha manualmente antes de habilitar essas contas; não invente senha nem sobrescreva dados para fazê-las entrar.
+
+## Primeiro administrador
+
+1. Cadastre uma conta pelo formulário público e confirme que consegue entrar.
+2. Faça backup do banco e, no cliente SQL, confira a linha pelo nome escolhido.
+3. Promova manualmente apenas essa conta: `UPDATE usuarios SET nivel_acesso = 1 WHERE nome = 'NOME_ESCOLHIDO';` Confira o nome e o número de linhas afetadas antes de executar.
+
+Nível `0` é usuário comum; `1` é Administrador Geral; `id_linha + 1` administra somente a linha correspondente e suas publicações. O painel fica em `/admin`. Eventos e indicadores próprios são geridos somente pelo Administrador Geral.
+
+## Preview, publicação e backup
+
+Configure as variáveis em Preview e Publish, rode build/start conforme a interface da hospedagem e confira `/health`, páginas públicas, login e `/admin` no Preview. Como ambos os ambientes usam o mesmo banco, faça testes CRUD somente com dados autorizados e remova os registros de teste pelo painel antes de publicar. Confirme backup recente, schema/migração corretos, HTTPS, credenciais e segredo persistente antes de publicar. Este repositório não publica automaticamente.
+
+Para exportar, use a ferramenta SQL/MySQL oferecida pela conta GoDaddy para gerar dump do banco antes de migrações ou testes que alterem dados. Armazene o arquivo fora do repositório, com acesso restrito.
+
+## Verificação
+
+`npm run build` valida arquivos essenciais e sintaxe CommonJS. `npm test` usa o runner nativo `node:test` para carregamento, `/health` e parser numérico SIDRA. Os testes locais não validam credenciais, conectividade nem integridade do banco MySQL real.

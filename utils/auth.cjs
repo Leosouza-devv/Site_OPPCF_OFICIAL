@@ -5,11 +5,12 @@ const crypto = require('crypto');
 const COOKIE_NAME = 'oppcf_session';
 const SESSION_SECONDS = 60 * 60 * 24 * 7;
 if (process.env.NODE_ENV === 'production' && !process.env.APP_SESSION_SECRET) {
-    throw new Error('Configure APP_SESSION_SECRET no ambiente de produção.');
+    console.error('[config] APP_SESSION_SECRET ausente; o servidor HTTP iniciará, mas a autenticação ficará indisponível. Configure um segredo persistente no painel.');
 }
-const SESSION_SECRET = process.env.APP_SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+const SESSION_SECRET = process.env.APP_SESSION_SECRET || (process.env.NODE_ENV === 'production' ? null : crypto.randomBytes(32).toString('hex'));
 
 function sign(value) {
+    if (!SESSION_SECRET) throw new Error('Autenticação indisponível: APP_SESSION_SECRET não configurada.');
     return crypto.createHmac('sha256', SESSION_SECRET).update(value).digest('base64url');
 }
 
@@ -19,6 +20,7 @@ function createSessionToken(userId) {
 }
 
 function getSessionUserId(req) {
+    if (!SESSION_SECRET) return null;
     const cookieHeader = req.headers.cookie || '';
     const cookie = cookieHeader.split(';').map((part) => part.trim()).find((part) => part.startsWith(`${COOKIE_NAME}=`));
     if (!cookie) return null;
@@ -34,6 +36,7 @@ function getSessionUserId(req) {
 }
 
 function setSessionCookie(res, userId, req) {
+    if (!SESSION_SECRET) throw new Error('Autenticação indisponível: APP_SESSION_SECRET não configurada.');
     const secure = process.env.NODE_ENV === 'production' || req.secure;
     res.cookie(COOKIE_NAME, createSessionToken(userId), {
         httpOnly: true,
