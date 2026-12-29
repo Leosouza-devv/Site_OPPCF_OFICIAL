@@ -90,16 +90,17 @@ test('publicações exigem uma linha existente antes da persistência', async ()
 });
 
 test('cadastro, login e logout usam cookie e nunca retornam o hash de senha', async () => {
-    const oldByName = Usuario.getByName; const oldCreate = Usuario.create;
+    const oldByName = Usuario.getByName; const oldByEmail = Usuario.getByEmail; const oldCreate = Usuario.create;
     try {
         let stored;
         Usuario.getByName = async (nome) => stored?.nome === nome ? stored : null;
+        Usuario.getByEmail = async (email) => stored?.email === email ? stored : null;
         Usuario.create = async (data) => {
-            stored = { id_usuario: 15, nome: data.nome, cidade: data.cidade, perfil: data.perfil, nivel_acesso: 0, senha_hash: data.senha_hash };
+            stored = { id_usuario: 15, nome: data.nome, email: data.email, data_nascimento: data.data_nascimento, cidade: data.cidade, perfil: data.perfil, nivel_acesso: 0, senha_hash: data.senha_hash };
             return { id_usuario: 15, nome: data.nome, cidade: data.cidade, perfil: data.perfil, nivel_acesso: 0 };
         };
         const res = Object.assign(response(), { cookieValue: '', cookie(name, value) { this.cookieValue = `${name}=${value}`; return this; }, clearCookie(name) { this.cleared = name; return this; }, end() { this.ended = true; return this; } });
-        await userController.createUser({ body: { nome: 'Teste', cidade: 'Valença', password: 'Senha_segura_123' }, secure: true }, res);
+        await userController.createUser({ body: { nome: 'Teste', email: 'teste@example.org', data_nascimento: '1990-05-15', cidade: 'Valença', password: 'Senha_segura_123' }, secure: true }, res);
         assert.equal(res.statusCode, 201); assert.equal(JSON.stringify(res.payload).includes('senha_hash'), false); assert.match(res.cookieValue, /^oppcf_session=/);
         stored.senha_hash = await hashPassword('Senha_segura_123');
         const logged = response(); logged.cookie = res.cookie;
@@ -107,5 +108,5 @@ test('cadastro, login e logout usam cookie e nunca retornam o hash de senha', as
         assert.equal(logged.statusCode, 200); assert.equal(JSON.stringify(logged.payload).includes('senha_hash'), false);
         const logout = Object.assign(response(), { clearCookie(name) { this.cleared = name; return this; }, end() { this.ended = true; return this; } });
         await userController.logout({}, logout); assert.equal(logout.statusCode, 204); assert.equal(logout.cleared, 'oppcf_session');
-    } finally { Usuario.getByName = oldByName; Usuario.create = oldCreate; }
+    } finally { Usuario.getByName = oldByName; Usuario.getByEmail = oldByEmail; Usuario.create = oldCreate; }
 });

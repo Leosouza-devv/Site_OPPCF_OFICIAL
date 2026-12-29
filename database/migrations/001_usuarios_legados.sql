@@ -7,11 +7,17 @@ CREATE PROCEDURE oppcf_migrate_001()
 BEGIN
     DECLARE n INT DEFAULT 0;
     DECLARE duplicates_found INT DEFAULT 0;
+    DECLARE duplicate_emails_found INT DEFAULT 0;
     DECLARE orphaned_publications INT DEFAULT 0;
     DECLARE col_type TEXT;
 
     SELECT COUNT(*) INTO n FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='usuarios' AND column_name='nome';
     IF n=0 THEN ALTER TABLE usuarios ADD COLUMN nome VARCHAR(45) NULL; END IF;
+    SELECT COUNT(*) INTO n FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='usuarios' AND column_name='email';
+    IF n=0 THEN ALTER TABLE usuarios ADD COLUMN email VARCHAR(254) NULL;
+    ELSE ALTER TABLE usuarios MODIFY COLUMN email VARCHAR(254) NULL; END IF;
+    SELECT COUNT(*) INTO n FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='usuarios' AND column_name='data_nascimento';
+    IF n=0 THEN ALTER TABLE usuarios ADD COLUMN data_nascimento DATE NULL; END IF;
     SELECT COUNT(*) INTO n FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='usuarios' AND column_name='senha_hash';
     IF n=0 THEN ALTER TABLE usuarios ADD COLUMN senha_hash VARCHAR(255) NULL; END IF;
     SELECT COUNT(*) INTO n FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='usuarios' AND column_name='cidade';
@@ -38,6 +44,9 @@ BEGIN
     SELECT COUNT(*) INTO n FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='usuarios' AND index_name='uq_usuarios_nome';
     SELECT COUNT(*) INTO duplicates_found FROM (SELECT nome FROM usuarios WHERE nome IS NOT NULL GROUP BY nome HAVING COUNT(*)>1) d;
     IF n=0 AND duplicates_found=0 THEN ALTER TABLE usuarios ADD UNIQUE KEY uq_usuarios_nome (nome); END IF;
+    SELECT COUNT(*) INTO n FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='usuarios' AND index_name='uq_usuarios_email';
+    SELECT COUNT(*) INTO duplicate_emails_found FROM (SELECT email FROM usuarios WHERE email IS NOT NULL GROUP BY email HAVING COUNT(*)>1) d;
+    IF n=0 AND duplicate_emails_found=0 THEN ALTER TABLE usuarios ADD UNIQUE KEY uq_usuarios_email (email); END IF;
 
     -- Conteúdo e identificadores ausentes são acrescentados sem apagar os registros existentes.
     SELECT COUNT(*) INTO n FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='linhas' AND column_name='resumo';

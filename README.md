@@ -28,8 +28,8 @@ O segredo de sessão assina o cookie HTTP-only. Se estiver ausente, o servidor r
 Faça um backup/exportação SQL antes de qualquer alteração no banco real. Preview e Publish compartilham o mesmo banco na GoDaddy; alterações e cadastros no Preview podem aparecer no site publicado.
 
 - Banco novo e vazio: importe **somente** `database/schema.sql`.
-- Banco legado com tabela `usuarios` e colunas antigas (`email`, `id_acesso`): faça backup e execute manualmente `database/migrations/001_usuarios_legados.sql` em MySQL 8. A migração adiciona colunas do modelo atual, mantém as colunas legadas e seus dados, torna `email` e `id_acesso` opcionais e cria as tabelas aditivas se faltarem. Não importe `schema.sql` como substituto da migração de usuários.
-- A migração só cria a restrição única de `usuarios.nome` quando não encontra nomes duplicados; resolva duplicidades manualmente após inspeção se ela for ignorada. Também verifica publicações órfãs e cria a FK quando os dados permitem. Se houver órfãos, revise-os e use o comando comentado no final do SQL depois de corrigi-los.
+- Banco legado com tabela `usuarios` e colunas antigas (`email`, `id_acesso`): faça backup e execute manualmente `database/migrations/001_usuarios_legados.sql` em MySQL 8. A migração adiciona `data_nascimento`, preserva os valores de e-mail, mantém as colunas legadas e seus dados, torna `email` e `id_acesso` opcionais para contas antigas e cria as tabelas aditivas se faltarem. Não importe `schema.sql` como substituto da migração de usuários.
+- A migração só cria restrições únicas de nome e e-mail quando não encontra duplicidades; resolva duplicidades manualmente após inspeção se alguma restrição for ignorada. Também verifica publicações órfãs e cria a FK quando os dados permitem. Se houver órfãos, revise-os e use o comando comentado no final do SQL depois de corrigi-los.
 
 A migração preserva usuários antigos, mas não converte automaticamente contas legadas para login pelo novo campo `nome`. Verifique nomes e hashes de senha manualmente antes de habilitar essas contas; não invente senha nem sobrescreva dados para fazê-las entrar.
 

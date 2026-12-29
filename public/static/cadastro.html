@@ -157,6 +157,16 @@
                                 </div>
 
                                 <div class="form-group">
+                                    <label for="email">E-mail:</label>
+                                    <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" maxlength="254" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="data-nascimento">Data de nascimento:</label>
+                                    <input type="date" id="data-nascimento" name="data_nascimento" autocomplete="bday" required>
+                                </div>
+
+                                <div class="form-group">
                                     <label for="cidade">Cidade:</label>
                                     <input type="text" id="cidade" name="cidade" placeholder="Ex: Vassouras" maxlength="100" autocomplete="address-level2" required>
                                 </div>
@@ -195,7 +205,7 @@
                         </form>
                     </section>
                 </div>
-                <p class="aviso-demonstracao">O cadastro solicita somente nome, cidade e senha. O perfil é opcional. A senha é armazenada como hash e não pode ser consultada em texto legível.</p>
+                <p class="aviso-demonstracao">Solicitamos nome, e-mail, data de nascimento, cidade e senha para criar sua conta. O perfil é opcional. A senha é armazenada como hash e não pode ser consultada em texto legível.</p>
             </div>
         </section>
     </main>

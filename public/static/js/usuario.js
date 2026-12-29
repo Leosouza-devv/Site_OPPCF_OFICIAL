@@ -109,18 +109,27 @@
                 event.preventDefault();
                 showFeedback(feedback, '', false);
                 const nome = registration.elements.nome.value.trim();
+                const email = registration.elements.email.value.trim();
+                const dataNascimento = registration.elements.data_nascimento.value;
                 const cidade = registration.elements.cidade.value.trim();
                 const password = registration.elements.password.value;
                 const confirm = registration.elements.confirmar_senha.value;
                 const perfil = registration.elements.perfil.value;
                 const consent = registration.elements.aceite_termos.checked;
                 let valid = true;
-                [[registration.elements.nome, nome], [registration.elements.cidade, cidade], [registration.elements.password, password], [registration.elements.confirmar_senha, confirm]].forEach(([input, value]) => {
+                [[registration.elements.nome, nome], [registration.elements.email, email], [registration.elements.data_nascimento, dataNascimento], [registration.elements.cidade, cidade], [registration.elements.password, password], [registration.elements.confirmar_senha, confirm]].forEach(([input, value]) => {
                     const message = value ? '' : 'Este campo é obrigatório.';
                     fieldError(input, message);
                     if (message) valid = false;
                 });
                 if (nome.length > 45) { fieldError(registration.elements.nome, 'Use até 45 caracteres.'); valid = false; }
+                if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fieldError(registration.elements.email, 'Informe um e-mail válido.'); valid = false; }
+                const [birthYear, birthMonth, birthDay] = dataNascimento.split('-').map(Number);
+                const birthDate = new Date(birthYear, birthMonth - 1, birthDay);
+                const today = new Date(); today.setHours(0, 0, 0, 0);
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(dataNascimento) || Number.isNaN(birthDate.getTime()) || birthDate > today || birthDate.getFullYear() !== birthYear || birthDate.getMonth() !== birthMonth - 1 || birthDate.getDate() !== birthDay) {
+                    fieldError(registration.elements.data_nascimento, 'Informe uma data de nascimento válida.'); valid = false;
+                }
                 if (cidade.length > 100) { fieldError(registration.elements.cidade, 'Use até 100 caracteres.'); valid = false; }
                 if (password.length < 8) { fieldError(registration.elements.password, 'A senha deve ter pelo menos 8 caracteres.'); valid = false; }
                 if (confirm && confirm !== password) { fieldError(registration.elements.confirmar_senha, 'As senhas não coincidem.'); valid = false; }
@@ -132,7 +141,7 @@
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         credentials: 'same-origin',
-                        body: JSON.stringify({ nome, cidade, password, perfil })
+                        body: JSON.stringify({ nome, email, data_nascimento: dataNascimento, cidade, password, perfil })
                     });
                     if (!response.ok) { showFeedback(feedback, await readApiError(response), true); return; }
                     currentUser = await response.json();
